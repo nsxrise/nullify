@@ -1,0 +1,3787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nullify</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="apple-touch-icon" href="favicon.svg?v=2">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Paaji+2:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: #050608;
+    color: white;
+    font-family: 'Baloo Paaji 2', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* =====================================
+   AMBIENT BACKGROUND
+===================================== */
+
+.ambient-background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background: #050608;
+}
+
+.ambient-cloud {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    will-change: transform, opacity;
+}
+
+.cloud-one {
+    width: 650px;
+    height: 450px;
+    top: -180px;
+    left: 10%;
+    background: radial-gradient(ellipse, rgba(65,135,255,.34), rgba(55,120,235,.18) 42%, transparent 76%);
+    animation: cloudDriftOne 24s ease-in-out infinite;
+}
+
+.cloud-two {
+    width: 550px;
+    height: 500px;
+    top: 25%;
+    right: -200px;
+    background: radial-gradient(ellipse, rgba(45,105,220,.25), rgba(35,85,190,.12) 48%, transparent 76%);
+    animation: cloudDriftTwo 30s ease-in-out infinite;
+}
+
+.cloud-three {
+    width: 750px;
+    height: 400px;
+    bottom: -250px;
+    left: 20%;
+    background: radial-gradient(ellipse, rgba(40,100,230,.22), rgba(35,80,190,.10) 45%, transparent 75%);
+    animation: cloudDriftThree 28s ease-in-out infinite;
+}
+
+@keyframes cloudDriftOne {
+    0%,100% { transform: translate(0,0); opacity: .85; }
+    50% { transform: translate(35px,25px); opacity: 1; }
+}
+
+@keyframes cloudDriftTwo {
+    0%,100% { transform: translate(5px,-10px); opacity: .75; }
+    50% { transform: translate(-45px,30px); opacity: 1; }
+}
+
+@keyframes cloudDriftThree {
+    0%,100% { transform: translate(0,0); opacity: .7; }
+    50% { transform: translate(30px,-35px); opacity: .95; }
+}
+
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 34px;
+    background: rgba(0,0,0,.50);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 23px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='23' viewBox='0 0 150 23'%3E%3Cpath d='M0 0 H150 L140 0 L130 20 L120 0 L98 0 L87 15 L76 0 L51 0 L40 22 L29 0 L0 0 Z' fill='rgba(0,0,0,0.5)'/%3E%3C/svg%3E");
+
+    background-repeat: repeat-x;
+    background-size: 150px 23px;
+    animation: spikeMovement 5s linear infinite;
+}
+
+@keyframes spikeMovement {
+    from { background-position: 0 0; }
+    to { background-position: 150px 0; }
+}
+
+/* Matching bottom triangle strip, mirrored upward */
+.bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 34px;
+    background: rgba(0,0,0,.50);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.bottombar::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 23px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='23' viewBox='0 0 150 23'%3E%3Cpath d='M0 0 H150 L140 0 L130 20 L120 0 L98 0 L87 15 L76 0 L51 0 L40 22 L29 0 L0 0 Z' fill='rgba(0,0,0,0.5)'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 150px 23px;
+    transform: scaleY(-1);
+    animation: spikeMovement 5s linear infinite;
+}
+
+
+/* =====================================
+   INTRO
+===================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.intro-logo {
+    width: 295px;
+    height: 295px;
+    object-fit: contain;
+    opacity: 0;
+    animation: logoSequence 4s ease-in-out forwards;
+}
+
+.intro-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 76px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: white;
+    opacity: 0;
+    transform: translate(-50%,-50%);
+
+    animation:
+        titleSequence 1s ease 4s forwards,
+        titleMoveUp 1.2s cubic-bezier(.22,1,.36,1) 6s forwards;
+
+    transition: opacity .65s ease, filter .65s ease;
+}
+
+@keyframes logoSequence {
+    0% { opacity: 0; transform: scale(.8); }
+    20% { opacity: 1; transform: scale(1); }
+    65% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.08); }
+}
+
+@keyframes titleSequence {
+    from {
+        opacity: 0;
+        transform: translate(-50%,calc(-50% + 12px));
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%,-50%);
+        filter: blur(0);
+    }
+}
+
+@keyframes titleMoveUp {
+    from {
+        top: 50%;
+        transform: translate(-50%,-50%);
+    }
+    to {
+        top: 34px;
+        left: 101px;
+        transform: none;
+        font-size: 43px;
+        letter-spacing: -1px;
+    }
+}
+
+
+/* =====================================
+   MAIN WEBSITE
+===================================== */
+
+.website-content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 195px 20px 150px;
+
+    opacity: 0;
+    animation: contentReveal 1.2s ease 7.1s forwards;
+
+    transition:
+        opacity .65s ease,
+        transform .75s cubic-bezier(.22,1,.36,1),
+        filter .65s ease;
+}
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+
+/* =====================================
+   WELCOME
+===================================== */
+
+.welcome-section {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    margin-bottom: 58px;
+}
+
+.welcome-section h2 {
+    font-size: 37px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 21px;
+}
+
+.welcome-section p {
+    max-width: 690px;
+    margin: 0 auto;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.9;
+    color: rgba(205,215,235,.72);
+}
+
+/* Shared section labels: centered, muted typography with slim side rules. */
+.social-heading {
+    width: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-left: auto;
+    margin-right: auto;
+    color: rgba(205,215,235,.72);
+    font-family: 'Baloo Paaji 2', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1.1px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.social-heading::before,
+.social-heading::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: rgba(125, 155, 205, .38);
+    box-shadow: 0 0 7px rgba(55, 135, 255, .12);
+}
+
+/* Products label uses the same divider treatment as Our Socials. */
+.products-heading {
+    margin: -22px 0 20px;
+}
+
+/* =====================================
+   DOWNLOAD CARD
+===================================== */
+
+.mod-card-wrapper {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 20px;
+    perspective: 1000px;
+}
+
+.mod-card-wrapper > .mod-card {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.mod-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    padding: 12px 20px 16px;
+
+    background: rgba(9,12,20,.82);
+    border: 1px solid rgba(120,135,165,.30);
+    border-radius: 12px;
+
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+
+    transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    transition:
+        transform .18s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+
+    overflow: hidden;
+}
+
+.mod-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at var(--mouse-x,50%) var(--mouse-y,50%),
+        rgba(65,130,255,.13),
+        transparent 55%
+    );
+
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+}
+
+.mod-card:hover {
+    border-color: rgba(90,140,255,.65);
+    background: rgba(12,16,27,.94);
+
+    box-shadow:
+        0 12px 45px rgba(0,0,0,.35),
+        0 0 25px rgba(55,110,255,.14);
+}
+
+.mod-card:hover::before {
+    opacity: 1;
+}
+
+.card-header {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-right: 46px;
+    transform: translateX(-11px);
+}
+
+  .card-logo {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    margin-left: 9px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-logo::before {
+    content: "";
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 18px;
+    background: rgba(235, 243, 255, .075);
+    border: 1px solid rgba(225, 237, 255, .16);
+    box-shadow: inset 0 0 20px rgba(220, 235, 255, .045), 0 0 16px rgba(170, 205, 255, .045);
+}
+
+ .card-logo img {
+    position: relative;
+    z-index: 1;
+    width: 64px;
+    height: 64px;
+    max-width: none;
+    object-fit: contain;
+}
+
+/* Texture Pack card's custom placeholder mark */
+.texture-pack-logo {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 9px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 30% 20%, rgba(110,175,255,.22), rgba(20,38,65,.72) 72%);
+    border: 1px solid rgba(115,165,235,.28);
+    box-shadow: inset 0 0 22px rgba(70,135,255,.12), 0 0 18px rgba(55,115,255,.08);
+}
+
+.texture-pack-logo svg { width: 42px; height: 42px; overflow: visible; }
+.texture-pack-logo svg path {
+    stroke: #a9d5ff;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.availability-button {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72%;
+    margin: auto auto 0;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, rgba(48,75,130,.72), rgba(31,48,88,.82));
+    border: 1px solid rgba(115,160,225,.28);
+    border-radius: 8px;
+    color: rgba(205,225,250,.82);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    cursor: default;
+    box-shadow: 0 4px 15px rgba(45,90,180,.10), 0 0 15px rgba(65,125,230,.08);
+    user-select: none;
+    transform: scale(.9);
+    transform-origin: center center;
+}
+
+.card-information {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    align-self: center;
+    min-width: 0;
+    padding-top: 0;
+    transform: translateX(5px);
+}
+
+.card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.card-information h3 {
+    font-size: 18px;
+    letter-spacing: -.2px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+ .card-version {
+    position: static;
+    flex: 0 0 auto;
+    transform: translateX(27px);
+    padding: 2px 6px 3px;
+    border-radius: 5px;
+    background: rgba(28,43,62,.72);
+    color: #80BFFF;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.texture-pack-card .card-information {
+    transform: translateX(5px);
+}
+
+.texture-pack-card .card-information h3 {
+    font-size: 18px;
+    letter-spacing: -.2px;
+}
+
+.texture-pack-card .card-version {
+    transform: translateX(32px);
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+/* Nullify Mod version badge: additional right offset only */
+#modCard .card-version {
+    transform: translateX(112px);
+}
+
+.card-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.card-rating-stars {
+    letter-spacing: 1px;
+    font-size: 17px;
+}
+
+.card-rating-value {
+    color: rgba(235,240,250,.88);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* =====================================
+   DOWNLOAD BUTTON
+===================================== */
+
+.download-button {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 72%;
+    margin: auto auto 0;
+    padding: 8.75px 18px;
+
+    background: linear-gradient(135deg,#405CE8,#3446B5);
+    border: 1px solid rgba(130,155,255,.35);
+    border-radius: 8px;
+
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(45,70,210,.15);
+
+    transform: scale(.9);
+    transform-origin: center center;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+.download-button:hover {
+    transform: scale(.9495);
+    background: linear-gradient(135deg,#5272FF,#455CE0);
+
+    box-shadow:
+        0 5px 25px rgba(60,100,255,.38),
+        0 0 18px rgba(70,105,255,.18);
+}
+
+.download-button:active {
+    transform: scale(.882);
+}
+
+.download-button svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =====================================
+   RECENT UPDATES - SIMPLE HOVER
+===================================== */
+
+.changelog-wrapper {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.changelog-button {
+    position: relative;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(9,12,20,.82);
+    border: 1px solid rgba(120,135,165,.30);
+    border-radius: 9px;
+    color: white;
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        transform .18s ease,
+        border-color .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.changelog-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(65,130,255,.13),
+        transparent 58%
+    );
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.changelog-button:hover::before {
+    opacity: 1;
+}
+
+.changelog-button > * {
+    position: relative;
+    z-index: 1;
+}
+
+.changelog-button:hover {
+    border-color: rgba(90,140,255,.55);
+    background: rgba(12,16,27,.94);
+}
+
+.changelog-button:active {
+    background: rgba(15,20,33,.98);
+}
+
+.changelog-icon {
+    width: 18px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .85;
+}
+
+
+
+/* =====================================
+   MOD FEATURES BUTTON + MODAL
+===================================== */
+
+.mod-features-button {
+    position: relative;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(9,12,20,.82);
+    border: 1px solid rgba(120,135,165,.30);
+    border-radius: 9px;
+    color: white;
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform .18s ease, border-color .3s ease,
+                background .3s ease, box-shadow .3s ease;
+}
+
+.mod-features-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),
+                rgba(65,130,255,.15), transparent 58%);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.mod-features-button > * { position: relative; z-index: 1; }
+.mod-features-button:hover::before { opacity: 1; }
+.mod-features-button:hover {
+    border-color: rgba(90,140,255,.55);
+    background: rgba(12,16,27,.94);
+    box-shadow: 0 0 22px rgba(55,110,255,.16);
+}
+.mod-features-button:active { transform: scale(.98); }
+
+.mod-features-icon {
+    width: 18px;
+    height: 19px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .9;
+}
+
+.mod-features-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2,4,10,.78);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .38s ease, visibility .38s ease;
+}
+
+.mod-features-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mod-features-grid {
+    width: min(100%, 720px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(14px) scale(.965);
+    transition: opacity .38s ease, transform .48s cubic-bezier(.2,.75,.25,1);
+}
+
+.mod-features-overlay.active .mod-features-grid {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.mod-feature-card {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    position: relative;
+    min-height: 196px;
+    padding: 22px 20px 20px;
+    overflow: hidden;
+    border: 1px solid rgba(120,135,165,.30);
+    border-radius: 13px;
+    background: rgba(8,11,18,.96);
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform .18s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.mod-feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mouse-x,50%) var(--mouse-y,50%),
+                rgba(65,130,255,.16), transparent 62%);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.mod-feature-card:hover {
+    border-color: rgba(90,145,255,.58);
+    box-shadow: 0 0 28px rgba(45,105,245,.19), 0 16px 40px rgba(0,0,0,.32);
+}
+.mod-feature-card:hover::before { opacity: 1; }
+.mod-feature-card > * { position: relative; z-index: 1; }
+
+.mod-feature-number {
+    display: none;
+}
+
+.mod-feature-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.mod-feature-title svg {
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.mod-feature-card p {
+    padding-left: 12px;
+    margin: 0;
+    color: rgba(195,205,224,.76);
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    .changelog-wrapper { max-width: 420px; gap: 10px; }
+    .changelog-button, .mod-features-button { width: 50%; font-size: 13px; gap: 7px; padding: 10px 8px; }
+    .mod-features-grid { grid-template-columns: 1fr; gap: 12px; width: min(100%, 430px); max-height: 82vh; overflow-y: auto; padding: 3px; }
+    .mod-feature-card { min-height: 0; padding: 16px 17px 17px; }
+    .mod-feature-title { font-size: 21px; margin-bottom: 8px; }
+    .mod-feature-title svg { width: 24px; height: 24px; flex-basis: 24px; }
+    .mod-feature-card p { padding-left: 0; font-size: 14px; line-height: 1.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mod-features-overlay, .mod-features-grid, .mod-feature-card, .mod-features-button {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   HEADER SOCIAL LINKS
+===================================== */
+
+.header-socials {
+    position: fixed;
+    top: 46px;
+    right: 30px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    opacity: 0;
+    animation: headerSocialReveal .9s ease 7.8s forwards;
+}
+
+@keyframes headerSocialReveal {
+    from { opacity: 0; transform: translateY(9px); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.social-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    color: white;
+    opacity: .58;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s ease, color .3s ease, filter .3s ease;
+}
+
+.social-link svg {
+    width: 25px;
+    height: 25px;
+    fill: currentColor;
+}
+
+.social-link::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 9px);
+    transform: translate(-50%,-4px);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+}
+
+.social-link:hover::before {
+    opacity: .85;
+    transform: translate(-50%,0);
+}
+
+.social-link.discord:hover {
+    color: rgba(120,145,255,.95);
+    opacity: 1;
+    transform: translateY(-3px) scale(1.15);
+    filter: drop-shadow(0 0 9px rgba(88,101,242,.35));
+}
+
+.social-link.youtube:hover {
+    color: rgba(255,75,90,.95);
+    opacity: 1;
+    transform: translateY(-3px) scale(1.15);
+    filter: drop-shadow(0 0 9px rgba(255,0,51,.28));
+}
+
+.social-link.instagram:hover {
+    color: rgba(225,90,145,.95);
+    opacity: 1;
+    transform: translateY(-3px) scale(1.15);
+    filter: drop-shadow(0 0 9px rgba(225,48,108,.28));
+}
+
+
+/* =====================================
+   PAGE TRANSITIONS
+===================================== */
+
+body.changelog-open .website-content {
+    opacity: 0 !important;
+    transform: translateY(20px) scale(.985);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+body.changelog-open .header-socials {
+    opacity: 0 !important;
+    transform: translateY(-8px);
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+body.changelog-open .intro-title {
+    opacity: 0 !important;
+    filter: blur(5px);
+}
+
+
+/* =====================================
+   CHANGELOG — CLEAN UPDATE TIMELINE
+===================================== */
+
+.changelog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(2,4,10,.78);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .38s ease, visibility .38s ease;
+}
+
+.changelog-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.changelog-panel {
+    position: relative;
+    width: min(100%, 560px);
+    max-height: min(740px, 88vh);
+    padding: 24px 17px 24px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(8,11,18,.97);
+    border: 1px solid rgba(120,135,165,.34);
+    border-radius: 12px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5), 0 0 35px rgba(50,105,230,.10);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateY(14px) scale(.965);
+    opacity: 0;
+    filter: blur(3px);
+    transition: transform .48s cubic-bezier(.2,.75,.25,1), opacity .38s ease, filter .38s ease;
+}
+
+.changelog-overlay.active .changelog-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.changelog-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0 1px 25px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.changelog-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: .1px;
+    color: #fff;
+}
+
+.update-card {
+    width: 100%;
+    padding: 0 12px 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    animation: updateReveal .55s ease .08s both;
+}
+
+@keyframes updateReveal {
+    from { opacity: 0; transform: translateY(12px); filter: blur(3px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.update-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 11px;
+}
+
+.update-title-row-next { margin-top: 34px; }
+
+.update-title {
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #fff;
+}
+
+.update-date {
+    min-width: 82px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: rgba(27,39,55,.72);
+    color: #80BFFF;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.update-divider {
+    display: flex;
+    align-items: center;
+    margin: 0 0 20px;
+}
+
+.update-divider span { display: none; }
+
+.update-divider::before {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(110,160,255,.02), rgba(110,160,255,.42), rgba(110,160,255,.04));
+}
+
+.update-divider::after { display: none; }
+
+.update-entry { margin: 0 0 17px; }
+.update-entry:last-child { margin-bottom: 0; }
+
+.update-entry-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 0 0 7px;
+}
+
+.update-arrow {
+    width: 27px;
+    height: 20px;
+    flex: 0 0 27px;
+    fill: #80BFFF;
+    stroke: none;
+}
+
+.update-entry-heading h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 800;
+    color: rgba(250,252,255,.98);
+}
+
+.update-entry p {
+    padding-left: 42px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.9;
+    color: rgba(195,207,230,.72);
+}
+
+@media (max-width: 600px) {
+    .changelog-overlay { padding: 14px; }
+    .changelog-panel { width: 100%; max-height: 84vh; padding: 16px 12px 20px; }
+    .changelog-header { padding-bottom: 20px; }
+    .update-card { padding-left: 5px; padding-right: 5px; }
+    .update-title { font-size: 18px; }
+    .update-date { min-width: 76px; padding: 4px 7px; font-size: 12px; }
+    .update-entry p { padding-left: 38px; font-size: 13px; }
+    .update-title-row-next { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .changelog-overlay, .changelog-panel, .update-card {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   FAQ SECTION — MATCHING PRODUCT CARDS
+===================================== */
+
+.faq-section {
+    width: 100%;
+    max-width: 990px;
+    margin-top: 48px;
+}
+
+.faq-heading {
+    margin: 0 auto 20px;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.faq-card {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    position: relative;
+    min-width: 0;
+    min-height: 166px;
+    padding: 15px 14px 14px;
+    overflow: hidden;
+    border: 1px solid rgba(120, 135, 165, .30);
+    border-radius: 10px;
+    background: rgba(9, 12, 20, .86);
+    transform: perspective(1000px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform .18s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+.faq-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(65, 130, 255, .16),
+        transparent 58%
+    );
+    transition: opacity .3s ease;
+}
+
+.faq-card:hover {
+    border-color: rgba(90, 140, 255, .65);
+    background: rgba(12, 16, 27, .94);
+    box-shadow:
+        0 12px 38px rgba(0, 0, 0, .32),
+        0 0 24px rgba(55, 110, 255, .15);
+}
+
+.faq-card:hover::before {
+    opacity: 1;
+}
+
+.faq-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.faq-card-number {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(28, 43, 62, .78);
+    color: #80BFFF;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.faq-card h3 {
+    margin: 0 30px 13px 0;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.faq-card p {
+    margin: 0;
+    padding: 0 13px;
+    color: rgba(205, 215, 235, .72);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+    .faq-section {
+        max-width: 760px;
+    }
+
+    .faq-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .faq-section {
+        margin-top: 36px;
+    }
+
+    .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .faq-card {
+        min-height: 0;
+        padding: 17px 15px 19px;
+    }
+
+    .faq-card h3 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .faq-card p {
+        font-size: 15px;
+        line-height: 1.75;
+        padding: 0 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faq-card {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width:768px) {
+
+    .ambient-cloud {
+        filter: blur(75px);
+    }
+
+    .cloud-one {
+        width: 450px;
+        height: 350px;
+    }
+
+    .cloud-two {
+        width: 400px;
+        height: 400px;
+    }
+
+    .cloud-three {
+        width: 500px;
+        height: 300px;
+    }
+
+    .topbar {
+        height: 28px;
+    }
+
+    .topbar::after {
+        height: 19px;
+        background-size: 130px 19px;
+    }
+
+    .intro-logo {
+        width: 225px;
+        height: 225px;
+    }
+
+    .intro-title {
+        font-size: 58px;
+    }
+
+    @keyframes titleMoveUp {
+        from {
+            top: 50%;
+            transform: translate(-50%,-50%);
+        }
+        to {
+            top: 22px;
+            left: 74px;
+            transform: none;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+    }
+
+    .intro-header-logo {
+        top: 20px;
+        left: 12px;
+        width: 58px;
+        height: 58px;
+    }
+
+    .website-content {
+        padding: 165px 18px 150px;
+    }
+
+    .welcome-section {
+        margin-bottom: 42px;
+    }
+
+    .welcome-section h2 {
+        font-size: 28px;
+        margin-bottom: 17px;
+    }
+
+    .welcome-section p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .social-heading {
+        gap: 9px;
+        font-size: 13px;
+    }
+
+    .social-heading::before,
+    .social-heading::after {
+        width: 34px;
+    }
+
+    .mod-card-wrapper {
+        max-width: 370px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .mod-card {
+        padding: 17px;
+    }
+
+    .texture-pack-logo {
+        width: 58px;
+        height: 58px;
+        margin-left: 6px;
+    }
+
+    .texture-pack-logo svg {
+        width: 39px;
+        height: 39px;
+    }
+
+    .card-logo::before {
+        width: 68px;
+        height: 68px;
+        border-radius: 16px;
+    }
+
+    .card-logo {
+        width: 58px;
+        height: 58px;
+        margin-left: 6px;
+    }
+
+    .card-logo::before {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+    }
+
+    .card-logo img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .card-information h3 {
+        font-size: 18px;
+    }
+
+    .card-version {
+        font-size: 14px;
+    }
+
+    .card-rating {
+        font-size: 14px;
+    }
+
+    .download-button {
+        width: 82%;
+    }
+
+    .changelog-wrapper {
+        margin-top: 28px;
+    }
+
+    .changelog-button,
+    .mod-features-button {
+        width: 50%;
+        padding: 10px 8px;
+        font-size: 13px;
+        gap: 7px;
+    }
+
+    .header-socials {
+        top: 26px;
+        right: 16px;
+        gap: 12px;
+    }
+
+    .social-bar {
+        gap: 12px;
+    }
+
+    .social-link {
+        width: 30px;
+        height: 30px;
+    }
+
+    .social-link svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .bottombar {
+        height: 28px;
+    }
+
+    .bottombar::before {
+        height: 19px;
+        background-size: 130px 19px;
+    }
+
+    .changelog-panel {
+        width: min(100%,430px);
+        height: min(560px,82vh);
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .changelog-header h2 {
+        font-size: 22px;
+    }
+
+    .update-card {
+        padding: 15px 13px 17px;
+        border-radius: 12px;
+    }
+}
+
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion:reduce) {
+    .changelog-panel,
+    .changelog-overlay,
+    .website-content,
+    .header-socials {
+        transition-duration: .01ms;
+    }
+}
+
+
+/* =====================================
+   DOWNLOAD PASSWORD DIALOG
+===================================== */
+
+.download-password-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 88px 30px 20px;
+    background: rgba(2, 4, 10, .78);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .28s ease, visibility .28s ease;
+}
+
+.download-password-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.download-password-panel {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    --status-rgb: 75, 105, 240;
+
+    position: relative;
+    width: min(100%, 360px);
+    padding: 17px 19px 15px;
+    border: 1px solid rgba(130, 155, 205, .25);
+    border-radius: 12px;
+    background: #090c13;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .48);
+    text-align: center;
+    transform: perspective(1000px) translateY(12px) scale(.97)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    transform-origin: center;
+    will-change: transform, border-color, box-shadow;
+    transition:
+        transform .22s ease,
+        opacity .28s ease,
+        border-color .38s ease,
+        box-shadow .38s ease,
+        background .38s ease;
+    overflow: hidden;
+}
+
+.download-password-overlay.active .download-password-panel {
+    transform: perspective(1000px) translateY(0) scale(1)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+
+.download-password-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(130, 155, 255, .24),
+        transparent 58%
+    );
+    transition: opacity .35s ease, background .35s ease;
+}
+
+.download-password-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.download-password-close {
+    position: absolute;
+    z-index: 2;
+    top: 5px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #9299aa;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.download-password-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    transform: scale(1.08);
+}
+
+.download-password-panel h2 {
+    margin: 0 0 2px;
+    color: #fff;
+    font-size: 21px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.download-password-panel > p {
+    margin: 0 0 14px;
+    color: #929bad;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.download-password-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+}
+
+.download-password-input {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+    border: 1px solid #293247;
+    border-radius: 9px;
+    outline: none;
+    background: #05070c;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    text-align: center;
+    box-shadow: 0 0 0 1px rgba(72, 99, 235, .05);
+    transition:
+        border-color .38s ease,
+        box-shadow .38s ease,
+        background .38s ease,
+        color .38s ease;
+}
+
+.download-password-input::placeholder {
+    color: #777d89;
+}
+
+.download-password-input:focus {
+    border-color: #4c67e9;
+    box-shadow: 0 0 10px rgba(67, 96, 235, .22);
+}
+
+.download-password-submit {
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(110, 135, 255, .5);
+    border-radius: 9px;
+    background: linear-gradient(145deg, #405ce8, #3446b5);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(45, 70, 210, .18);
+    transition:
+        transform .2s cubic-bezier(.2,.8,.2,1),
+        background .38s ease,
+        border-color .38s ease,
+        box-shadow .38s ease;
+}
+
+.download-password-submit:hover {
+    transform: scale(1.09);
+    box-shadow: 0 4px 17px rgba(65, 95, 240, .35);
+}
+
+.download-password-submit:active {
+    transform: scale(.96);
+}
+
+.download-password-submit svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.download-password-error {
+    min-height: 0;
+    height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    color: #ff7279;
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0;
+    transition: height .25s ease, margin .25s ease, opacity .25s ease;
+}
+
+.download-password-panel.is-error .download-password-error {
+    height: 16px;
+    margin-top: 5px;
+    opacity: 1;
+}
+
+.download-password-panel.is-success {
+    --status-rgb: 65, 205, 137;
+    border-color: rgba(65, 205, 137, .78);
+    background: linear-gradient(145deg, #0b1514, #090e13);
+    box-shadow:
+        0 0 0 1px rgba(65, 205, 137, .12),
+        0 0 28px rgba(45, 205, 130, .2),
+        0 18px 60px rgba(0, 0, 0, .48);
+    animation: accessSuccessPulse .72s ease both;
+}
+
+.download-password-panel.is-success::before {
+    opacity: .3;
+    background: radial-gradient(circle at 50% 100%, rgba(65, 205, 137, .28), transparent 68%);
+}
+
+.download-password-panel.is-success .download-password-input {
+    border-color: rgba(65, 205, 137, .72);
+    background: rgba(12, 38, 29, .55);
+    box-shadow: 0 0 13px rgba(65, 205, 137, .16);
+}
+
+.download-password-panel.is-success .download-password-submit {
+    border-color: rgba(95, 230, 160, .72);
+    background: linear-gradient(145deg, #28b879, #16885d);
+    box-shadow: 0 0 18px rgba(45, 205, 130, .24);
+}
+
+.download-password-panel.is-error {
+    --status-rgb: 240, 75, 82;
+    border-color: rgba(240, 75, 82, .72);
+    box-shadow:
+        0 0 0 1px rgba(240, 75, 82, .1),
+        0 0 24px rgba(220, 55, 65, .16),
+        0 18px 60px rgba(0, 0, 0, .48);
+    animation: accessErrorShake .42s ease both;
+}
+
+.download-password-panel.is-error .download-password-input {
+    border-color: rgba(220, 55, 65, .75);
+    box-shadow: 0 0 12px rgba(220, 55, 65, .15);
+}
+
+.download-password-panel.is-error .download-password-submit {
+    border-color: rgba(255, 110, 110, .45);
+    background: linear-gradient(145deg, #a92c35, #711c25);
+    box-shadow: 0 0 14px rgba(220, 55, 65, .18);
+}
+
+@keyframes accessSuccessPulse {
+    0% { transform: perspective(1000px) scale(1) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); }
+    35% { transform: perspective(1000px) scale(1.025) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); }
+    100% { transform: perspective(1000px) scale(1) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); }
+}
+
+@keyframes accessErrorShake {
+    0%, 100% { translate: 0 0; }
+    20%, 60% { translate: -4px 0; }
+    40%, 80% { translate: 4px 0; }
+}
+
+.download-confirmed-link {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 10px;
+    border: 1px solid rgba(65, 205, 137, .55);
+    border-radius: 8px;
+    background: rgba(25, 125, 83, .18);
+    color: #8ff0bd;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.download-confirmed-link:hover {
+    background: rgba(25, 155, 98, .28);
+    transform: translateY(-1px);
+}
+
+.download-password-panel.verified .download-password-form {
+    display: none;
+}
+
+.download-password-panel.verified .download-confirmed-link {
+    display: inline-flex;
+}
+
+@media (max-width: 480px) {
+    .download-password-panel {
+        width: min(100%, 360px);
+        padding: 17px 16px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .download-password-panel,
+    .download-password-panel *,
+    .download-password-overlay {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   DISCORD INVITE DIALOG
+===================================== */
+
+.discord-invite-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 4, 10, .78);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .28s ease, visibility .28s ease;
+}
+
+.discord-invite-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.discord-invite-panel {
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    position: relative;
+    width: min(100%, 558px);
+    padding: 27px 31px 24px;
+    border: 1px solid rgba(120, 135, 165, .30);
+    border-radius: 15px;
+    background: #090c13;
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .5);
+    text-align: center;
+    transform: perspective(1000px) translateY(12px) scale(.97)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform .22s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        opacity .28s ease;
+    overflow: hidden;
+}
+
+.discord-invite-overlay.active .discord-invite-panel {
+    transform: perspective(1000px) translateY(0) scale(1)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+
+.discord-invite-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(65, 100, 245, .12),
+        transparent 58%
+    );
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.discord-invite-panel:hover {
+    border-color: rgba(90, 120, 245, .48);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .48), 0 0 24px rgba(55, 85, 230, .10);
+}
+
+.discord-invite-panel:hover::before {
+    opacity: 1;
+}
+
+.discord-invite-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.discord-invite-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    width: 29px;
+    height: 29px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #9299aa;
+    font: inherit;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.discord-invite-close:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    transform: scale(1.08);
+}
+
+.discord-invite-panel h2 {
+    margin: 0 0 13px;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+.discord-invite-panel p {
+    margin: 0 0 27px;
+    color: #929bad;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.discord-invite-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+.discord-invite-field {
+    flex: 1;
+    min-width: 0;
+    height: 70px;
+    padding: 0 17px;
+    border: 1px solid #3449d7;
+    border-radius: 13px;
+    outline: none;
+    background: #05070c;
+    color: #8d8d94;
+    font: inherit;
+    font-size: 20px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(55, 82, 235, .2);
+    user-select: all;
+}
+
+.discord-copy-button {
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(110, 135, 255, .55);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #405ce8, #3446b5);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(45, 70, 210, .2);
+    transition:
+        transform .2s cubic-bezier(.2,.8,.2,1),
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.discord-copy-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 19px rgba(65, 95, 240, .35);
+}
+
+.discord-copy-button:active {
+    transform: scale(.96);
+}
+
+.discord-copy-button svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.discord-copy-button.copied {
+    border-color: rgba(90, 225, 155, .7);
+    background: linear-gradient(145deg, #28b879, #16885d);
+    box-shadow: 0 0 18px rgba(45, 205, 130, .22);
+}
+
+@media (max-width: 600px) {
+    .discord-invite-panel {
+        padding: 25px 20px 20px;
+    }
+
+    .discord-invite-panel h2 {
+        font-size: 27px;
+    }
+
+    .discord-invite-panel p {
+        font-size: 15px;
+        margin-bottom: 21px;
+    }
+
+    .discord-invite-field {
+        height: 58px;
+        font-size: 16px;
+    }
+
+    .discord-copy-button {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .discord-invite-overlay,
+    .discord-invite-panel,
+    .discord-invite-panel *,
+    .discord-copy-button {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+
+
+/* =====================================
+   DISCORD DIALOG — COMPACT SIZE
+===================================== */
+
+.discord-invite-panel {
+    width: min(100%, 335px);
+    padding: 16px 19px 14px;
+    border-radius: 11px;
+}
+
+.discord-invite-panel h2 {
+    margin-bottom: 8px;
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.discord-invite-panel p {
+    margin-bottom: 16px;
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.discord-invite-close {
+    top: 6px;
+    right: 8px;
+    width: 23px;
+    height: 23px;
+    font-size: 21px;
+}
+
+.discord-invite-row {
+    gap: 8px;
+}
+
+.discord-invite-field {
+    height: 42px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.discord-copy-button {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+}
+
+.discord-copy-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+@media (max-width: 600px) {
+    .discord-invite-overlay {
+        justify-content: center;
+        padding: 76px 14px 18px;
+    }
+
+    .discord-invite-panel {
+        width: min(100%, 335px);
+        padding: 16px 19px 14px;
+    }
+
+    .discord-invite-panel h2 {
+        font-size: 19px;
+    }
+
+    .discord-invite-panel p {
+        margin-bottom: 16px;
+        font-size: 11.5px;
+    }
+
+    .discord-invite-field {
+        height: 42px;
+        font-size: 12px;
+    }
+
+    .discord-copy-button {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+    }
+}
+
+
+/* =====================================
+   DISCORD INVITE — ANCHORED UNDER TOP-RIGHT SOCIAL ICONS
+===================================== */
+
+.discord-invite-overlay {
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 76px 22px 0;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    pointer-events: none;
+}
+
+.discord-invite-overlay.active {
+    pointer-events: none;
+}
+
+.discord-invite-panel {
+    width: min(335px, calc(100vw - 28px));
+    margin: 0;
+    pointer-events: auto;
+    transform: perspective(1000px) translateY(-8px) scale(.97)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+
+.discord-invite-overlay.active .discord-invite-panel {
+    transform: perspective(1000px) translateY(0) scale(1)
+               rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+}
+
+@media (max-width: 600px) {
+    .discord-invite-overlay {
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 68px 14px 0;
+    }
+
+    .discord-invite-panel {
+        width: min(335px, calc(100vw - 28px));
+    }
+}
+
+
+/* =====================================
+   CREATOR SIGNATURE — DOODLE STYLE
+===================================== */
+
+.creator-signature {
+    position: fixed;
+    right: 154px;
+    bottom: 31px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    pointer-events: none;
+    transform: rotate(-5deg);
+    color: rgba(255, 255, 255, .5);
+    opacity: 1;
+    text-shadow: none;
+    font-family: 'Caveat', cursive;
+    line-height: .82;
+}
+
+.creator-signature .made-by {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.creator-signature .creator-name {
+    margin-top: 3px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .creator-signature {
+        right: 108px;
+        bottom: 24px;
+    }
+    .creator-signature .made-by { font-size: 15px; }
+    .creator-signature .creator-name { font-size: 24px; }
+}
+
+/* =====================================
+   NULLY — FLOATING WEBSITE COMPANION
+===================================== */
+
+.nully-companion {
+    position: fixed;
+    right: 24px;
+    bottom: 18px;
+    z-index: 5;
+    width: 124px;
+    aspect-ratio: 355 / 280;
+    pointer-events: none;
+    animation: nullyFloat 3.2s ease-in-out infinite;
+    transform-origin: center bottom;
+    filter: drop-shadow(0 0 13px rgba(45, 115, 255, .18));
+}
+
+.nully-companion img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@keyframes nullyFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-9px) rotate(1deg); }
+}
+
+@media (max-width: 600px) {
+    .nully-companion {
+        right: 12px;
+        bottom: 12px;
+        width: 88px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nully-companion {
+        animation: none;
+    }
+}
+
+
+
+/* =====================================
+   CHANGELOG — FEATURE-STYLE MODAL PRESENTATION
+   Keep the page visible behind the same dimmed/blurred backdrop.
+===================================== */
+
+body.changelog-open .website-content,
+body.changelog-open .header-socials,
+body.changelog-open .intro-title {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: none;
+}
+
+.changelog-overlay {
+    z-index: 10020;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2,4,10,.78);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    transition: opacity .38s ease, visibility .38s ease;
+}
+
+.changelog-panel {
+    width: min(100%, 560px);
+    height: auto;
+    max-height: min(78vh, 720px);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: auto;
+    transform: translateY(14px) scale(.965);
+    opacity: 0;
+    filter: blur(3px);
+    transition:
+        transform .48s cubic-bezier(.2,.75,.25,1),
+        opacity .38s ease,
+        filter .38s ease;
+}
+
+.changelog-overlay.active .changelog-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.changelog-header {
+    padding: 0 2px 16px;
+}
+
+.changelog-header h2 {
+    font-size: 25px;
+    text-shadow: 0 0 18px rgba(85,140,255,.18);
+}
+
+.changelog-close {
+    flex: 0 0 34px;
+}
+
+.update-card {
+    background: rgba(8,11,18,.96);
+    border: 1px solid rgba(120,135,165,.30);
+    border-radius: 13px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+@media (max-width: 600px) {
+    .changelog-overlay {
+        padding: 18px;
+    }
+
+    .changelog-panel {
+        width: 100%;
+        max-height: 82vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .changelog-overlay,
+    .changelog-panel {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+/* =====================================
+   CHANGELOG FINAL SPACING / FRAME TWEAKS
+===================================== */
+
+.changelog-panel {
+    width: min(100%, 560px);
+    max-height: min(82vh, 760px);
+    padding: 25px 20px 30px;
+    background: rgba(8,11,18,.97);
+    border: 1px solid rgba(120,135,165,.34);
+    border-radius: 12px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5), 0 0 35px rgba(50,105,230,.10);
+    overflow-y: auto;
+}
+
+.changelog-header {
+    padding: 0 2px 22px;
+    margin: 0;
+}
+
+.update-card {
+    padding: 0 10px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.update-date {
+    min-width: 74px;
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .changelog-panel {
+        width: 100%;
+        max-height: 82vh;
+        padding: 22px 14px 26px;
+    }
+
+    .changelog-header {
+        padding-bottom: 20px;
+    }
+
+    .update-date {
+        min-width: 68px;
+        padding: 3px 7px;
+        font-size: 11px;
+    }
+}
+
+
+
+/* =====================================
+   NULLIFY HEADER / INTRO REWORK — REFINEMENTS
+===================================== */
+
+/* The intro title gets a clear entrance, a short hold, then a smooth exit.
+   It never travels to the page corner. */
+.intro-title {
+    animation: nullifyIntroTitle 7.15s ease both !important;
+    transform-origin: center center;
+}
+
+@keyframes nullifyIntroTitle {
+    0%, 54% {
+        opacity: 0;
+        transform: translate(-50%,-47%) scale(.94);
+        filter: blur(7px);
+    }
+    68% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+        filter: blur(0);
+    }
+    88% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+        filter: blur(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-53%) scale(.98);
+        filter: blur(7px);
+    }
+}
+
+/* A much larger, low-opacity N logo sits behind the welcome content. */
+.welcome-section {
+    position: relative;
+}
+
+.welcome-watermark-logo {
+    position: absolute;
+    z-index: 0;
+    width: 420px;
+    height: 420px;
+    object-fit: contain;
+    left: 50%;
+    top: -178px;
+    transform: translateX(-50%);
+    opacity: .16;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.welcome-section h2,
+.welcome-section p {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header quick actions share the social icons' top alignment. */
+.header-tools {
+    position: fixed;
+    top: 46px;
+    left: 30px;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    opacity: 0;
+    animation: headerSocialReveal .9s ease 7.8s forwards;
+}
+
+.header-tool-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(255,255,255,.62);
+    cursor: pointer;
+    box-shadow: none;
+    overflow: visible;
+    transform: none;
+    transition: color .28s ease, filter .28s ease, transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease;
+}
+
+.header-tool-button > span {
+    display: none;
+}
+
+.header-tool-button .changelog-icon,
+.header-tool-button .mod-features-icon {
+    width: 23px;
+    height: 23px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.header-tool-button .mod-features-icon {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Explicit width + text alignment keeps both labels centered under their icons. */
+.header-tool-button::before {
+    content: attr(data-label);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    width: max-content;
+    min-width: 100px;
+    transform: translate(-50%,-4px);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s ease, transform .24s ease;
+}
+
+.header-tool-button:hover {
+    color: #fff;
+    opacity: 1;
+    transform: translateY(-2px) scale(1.16);
+    filter: drop-shadow(0 0 8px rgba(255,255,255,.72));
+}
+
+.header-tool-button:hover::before {
+    opacity: .9;
+    transform: translate(-50%,0);
+}
+
+.header-tool-button:focus-visible {
+    outline: 1px solid rgba(255,255,255,.65);
+    outline-offset: 4px;
+}
+
+/* Keep the two former buttons out of the products layout. */
+.changelog-wrapper {
+    display: none !important;
+}
+
+/* Never allow the intro title to flash when the changelog opens/closes.
+   A legacy modal rule was forcing its opacity back to 1. */
+body.changelog-open .intro,
+body.changelog-open .intro-title {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    animation: none !important;
+    pointer-events: none !important;
+}
+
+@media (max-width: 600px) {
+    .header-tools {
+        top: 26px;
+        left: 16px;
+        gap: 10px;
+    }
+
+    .header-tool-button {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    .header-tool-button .changelog-icon,
+    .header-tool-button .mod-features-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .welcome-watermark-logo {
+        width: 300px;
+        height: 300px;
+        top: -115px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-title,
+    .header-tools,
+    .header-tool-button {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+
+/* =====================================
+   INTRO TIMING + WELCOME TYPOGRAPHY
+   Requested update: 2-second intro
+===================================== */
+
+/* Keep the intro short: logo and title resolve within two seconds,
+   then the title fades away instead of travelling to the corner. */
+.intro-logo {
+    animation: logoSequence 3s ease-in-out forwards !important;
+}
+
+.intro-title {
+    display: none !important;
+    animation: introTitleIn .45s ease-out .15s both,
+               introTitleOut .4s ease-in 3.55s forwards !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+    font-size: 76px;
+}
+
+@keyframes introTitleIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 12px)) scale(.97);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes introTitleOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -54%) scale(.98);
+        filter: blur(6px);
+    }
+}
+
+/* Reveal the page and header controls as the 2-second intro finishes. */
+.website-content {
+    animation-delay: 3.1s !important;
+}
+
+.header-tools {
+    animation-delay: 3.1s !important;
+}
+
+/* Welcome heading: 2.25x the previous 37px size. */
+.welcome-section h2 {
+    font-size: 65px !important;
+    line-height: 1.08;
+}
+
+/* Supporting muted paragraph: 1.5x the previous 17px size. */
+.welcome-section p {
+    font-size: 20px !important;
+    line-height: 1.65;
+    max-width: 1040px;
+}
+
+.welcome-section {
+    max-width: 1120px;
+}
+
+@media (max-width: 700px) {
+    .intro-title {
+        font-size: 58px;
+    }
+
+    .welcome-section h2 {
+        font-size: clamp(42px, 11vw, 66px) !important;
+    }
+
+    .welcome-section p {
+        font-size: clamp(17px, 4.2vw, 21px) !important;
+        line-height: 1.55;
+        padding: 0 12px;
+    }
+}
+
+
+
+/* =====================================
+   HEADER ICONS + MODAL FADE REFINEMENT
+===================================== */
+
+/* Header controls are icon-only: no button frame, fill, or surrounding glow box. */
+.header-tool-button,
+.header-tool-button:hover,
+.header-tool-button:focus,
+.header-tool-button:active {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+    overflow: visible !important;
+}
+
+/* Only the SVG grows and glows when hovered. */
+.header-tool-button .changelog-icon,
+.header-tool-button .mod-features-icon {
+    display: block;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease, color .28s ease;
+}
+
+.header-tool-button:hover .changelog-icon,
+.header-tool-button:hover .mod-features-icon {
+    transform: scale(1.24);
+    filter: drop-shadow(0 0 7px rgba(255,255,255,.85));
+}
+
+/* Keep the hover labels centered precisely beneath each icon. */
+.header-tool-button::before {
+    left: 50% !important;
+    width: max-content;
+    max-width: 140px;
+    text-align: center !important;
+    transform: translate(-50%,-4px);
+}
+
+.header-tool-button:hover::before {
+    transform: translate(-50%,0);
+}
+
+/* Both overlays fade smoothly in and out; panels/cards ease with them. */
+.changelog-overlay,
+.mod-features-overlay {
+    transition:
+        opacity .48s ease,
+        visibility 0s linear .48s,
+        backdrop-filter .48s ease,
+        -webkit-backdrop-filter .48s ease;
+}
+
+.changelog-overlay.active,
+.mod-features-overlay.active {
+    transition:
+        opacity .48s ease,
+        visibility 0s linear 0s,
+        backdrop-filter .48s ease,
+        -webkit-backdrop-filter .48s ease;
+}
+
+.changelog-panel {
+    transform: translateY(18px) scale(.96);
+    opacity: 0;
+    filter: blur(6px);
+    transition:
+        transform .52s cubic-bezier(.2,.75,.25,1),
+        opacity .42s ease,
+        filter .42s ease;
+}
+
+.changelog-overlay.active .changelog-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.mod-features-grid {
+    transform: translateY(18px) scale(.96);
+    opacity: 0;
+    filter: blur(6px);
+    transition:
+        transform .52s cubic-bezier(.2,.75,.25,1),
+        opacity .42s ease,
+        filter .42s ease;
+}
+
+.mod-features-overlay.active .mod-features-grid {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-tool-button .changelog-icon,
+    .header-tool-button .mod-features-icon,
+    .changelog-overlay,
+    .mod-features-overlay,
+    .changelog-panel,
+    .mod-features-grid {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+
+/* =====================================
+   MODAL TRANSITION FIX — V24
+===================================== */
+
+/* Keep both overlays in the render tree while they fade out. */
+.changelog-overlay,
+.mod-features-overlay {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity .5s ease,
+        visibility 0s linear .5s,
+        -webkit-backdrop-filter .5s ease,
+        backdrop-filter .5s ease !important;
+    will-change: opacity, backdrop-filter;
+}
+
+.changelog-overlay.active,
+.mod-features-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity .5s ease,
+        visibility 0s linear 0s,
+        -webkit-backdrop-filter .5s ease,
+        backdrop-filter .5s ease !important;
+}
+
+.changelog-panel,
+.mod-features-grid {
+    will-change: opacity, transform, filter;
+    transition:
+        opacity .42s ease,
+        transform .52s cubic-bezier(.2,.75,.25,1),
+        filter .42s ease !important;
+}
+
+.changelog-overlay:not(.active) .changelog-panel,
+.mod-features-overlay:not(.active) .mod-features-grid {
+    opacity: 0;
+    transform: translateY(18px) scale(.96);
+    filter: blur(6px);
+}
+
+.changelog-overlay.active .changelog-panel,
+.mod-features-overlay.active .mod-features-grid {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .changelog-overlay,
+    .mod-features-overlay,
+    .changelog-panel,
+    .mod-features-grid {
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="ambient-background">
+    <div class="ambient-cloud cloud-one"></div>
+    <div class="ambient-cloud cloud-two"></div>
+    <div class="ambient-cloud cloud-three"></div>
+</div>
+
+<div class="topbar"></div>
+<div class="bottombar"></div>
+
+
+<!-- INTRO -->
+
+<div class="intro">
+    <img src="logo.png" class="intro-logo" alt="Nullify Logo">
+    <h1 class="intro-title">Nullify</h1>
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<main class="website-content">
+
+    <section class="welcome-section">
+        <h2>Welcome to Nullify!</h2>
+        <img src="logo.png" class="welcome-watermark-logo" alt="" aria-hidden="true">
+
+        <p>
+            Discover Nullify — a powerful Sploop.io enhancement packed with features
+            that let you tailor every part of your gameplay to your style.
+        </p>
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="social-heading products-heading">Our Products</div>
+
+    <!-- DOWNLOAD CARD -->
+
+    <section class="mod-card-wrapper">
+
+        <div class="mod-card" id="modCard">
+
+            <div class="card-header">
+
+                <div class="card-logo">
+                    <img src="logo.png" alt="Nullify Logo">
+                </div>
+
+                <div class="card-information">
+                    <div class="card-title-row">
+                        <h3>Nullify Mod</h3>
+                        <span class="card-version">v1.2</span>
+                    </div>
+                    <div class="card-rating" aria-label="Rating: 4 out of 5">
+                        <span class="card-rating-stars">★★★★☆</span>
+                        <span class="card-rating-value">4.0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#" class="download-button" id="downloadTrigger" role="button" aria-haspopup="dialog" onclick="event.preventDefault(); const modal = document.getElementById('downloadPasswordOverlay'); if (modal) { modal.classList.add('active'); modal.setAttribute('aria-hidden', 'false'); const field = document.getElementById('downloadPasswordInput'); if (field) setTimeout(() => field.focus(), 180); }">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="M7 10l5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                </svg>
+
+                Download
+
+            </a>
+
+        </div>
+
+        <!-- TEXTURE PACK CARD -->
+
+        <div class="mod-card texture-pack-card" id="textureCard">
+
+            <div class="card-header">
+
+                <div class="texture-pack-logo" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" fill="none">
+                        <path d="M32 5 54 17.5v25L32 55 10 42.5v-25L32 5Z" fill="rgba(90,150,225,.18)"/>
+                        <path d="M32 5 54 17.5 32 30 10 17.5 32 5Z" fill="rgba(125,190,255,.22)"/>
+                        <path d="M10 17.5 32 30v25L10 42.5v-25Z" fill="rgba(65,120,195,.16)"/>
+                        <path d="M54 17.5 32 30v25l22-12.5v-25Z" fill="rgba(100,165,235,.12)"/>
+                        <path d="M32 5 54 17.5v25L32 55 10 42.5v-25L32 5Z"/>
+                        <path d="M10 17.5 32 30l22-12.5M32 30v25"/>
+                    </svg>
+                </div>
+
+                <div class="card-information">
+                    <div class="card-title-row">
+                        <h3>Nullify - Texture Pack</h3>
+                        <span class="card-version">v1.0</span>
+                    </div>
+                    <div class="card-rating" aria-label="Rating: 5 out of 5">
+                        <span class="card-rating-stars">★★★★★</span>
+                        <span class="card-rating-value">5.0</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="availability-button" aria-label="Available soon">
+                Available Soon
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+<!-- HEADER QUICK ACTIONS -->
+<nav class="header-tools" aria-label="Website tools">
+    <button class="changelog-button header-tool-button" type="button" id="changelogButton"
+            data-label="Changelog" aria-label="Changelog">
+        <svg class="changelog-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M8 13h8"/>
+            <path d="M8 17h8"/>
+            <path d="M8 9h2"/>
+        </svg>
+        <span>Recent Updates</span>
+    </button>
+
+    <button class="mod-features-button header-tool-button" type="button" id="modFeaturesButton"
+            aria-haspopup="dialog" aria-controls="modFeaturesOverlay"
+            data-label="Mod Features" aria-label="Mod Features">
+        <svg class="mod-features-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/>
+            <path d="M19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1L19 15z"/>
+        </svg>
+        <span>Mod Features</span>
+    </button>
+</nav>
+
+
+    <!-- FAQ -->
+
+    <section class="faq-section" aria-labelledby="faqHeading">
+
+        <div class="social-heading faq-heading" id="faqHeading">FAQ</div>
+
+        <div class="faq-grid">
+
+            <article class="faq-card" id="faqCard1">
+                <span class="faq-card-number">1</span>
+                <h3>How do I install the script?</h3>
+                <p>Firstly, add Tampermonkey extension on your browser. After that, add a new script and paste the copied code! :3</p>
+            </article>
+
+            <article class="faq-card" id="faqCard2">
+                <span class="faq-card-number">2</span>
+                <h3>Is Nullify safe to use?</h3>
+                <p>Nullify code is 100% safe code-based. Although, due to its features, it can get you banned in the game. Use it wisely :3</p>
+            </article>
+
+            <article class="faq-card" id="faqCard3">
+                <span class="faq-card-number">3</span>
+                <h3>How do I update the code?</h3>
+                <p>Updating Nullify version is simple. Just replace the old existing code with a new one. Nothing else to worry about!</p>
+            </article>
+
+        </div>
+
+    </section>
+</main>
+
+
+<!-- HEADER SOCIAL LINKS -->
+<nav class="header-socials" aria-label="Social media">
+    <div class="social-bar">
+
+        <a class="social-link discord" href="#" data-label="Discord" aria-label="Discord">
+            <svg viewBox="0 0 24 24">
+                <path d="M19.73 5.13a19.2 19.2 0 0 0-4.72-1.47.07.07 0 0 0-.08.04c-.2.36-.42.83-.58 1.2a17.7 17.7 0 0 0-5.3 0c-.16-.38-.39-.84-.59-1.2a.08.08 0 0 0-.08-.04 19.1 19.1 0 0 0-4.72 1.47.07.07 0 0 0-.03.03C.83 9.57.02 13.88.42 18.13c0 .02.01.04.03.05a19.3 19.3 0 0 0 5.78 2.92.08.08 0 0 0 .09-.03c.45-.62.85-1.27 1.2-1.96a.08.08 0 0 0-.04-.11 12.7 12.7 0 0 1-1.8-.86.08.08 0 0 1-.01-.13l.36-.28a.08.08 0 0 1 .08-.01c3.78 1.73 7.87 1.73 11.6 0a.08.08 0 0 1 .08.01l.36.28a.08.08 0 0 1-.01.13c-.58.34-1.18.63-1.8.86a.08.08 0 0 0-.04.11c.35.69.75 1.34 1.2 1.96a.08.08 0 0 0 .09.03 19.2 19.2 0 0 0 5.78-2.92.08.08 0 0 0 .03-.05c.48-4.91-.8-9.18-3.4-12.97a.06.06 0 0 0-.03-.03ZM8.02 15.23c-1.14 0-2.08-1.05-2.08-2.34s.92-2.34 2.08-2.34 2.1 1.06 2.08 2.34c0 1.29-.92 2.34-2.08 2.34Zm7.96 0c-1.14 0-2.08-1.05-2.08-2.34s.92-2.34 2.08-2.34 2.1 1.06 2.08 2.34c0 1.29-.92 2.34-2.08 2.34Z"/>
+            </svg>
+        </a>
+
+        <a class="social-link youtube" href="https://www.youtube.com/@nsxrise" target="_blank" rel="noopener noreferrer" data-label="YouTube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.5 9.4.5 9.4.5s7.55 0 9.4-.5a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.57v-7.14L15.82 12l-6.27 3.57Z"/>
+            </svg>
+        </a>
+
+        <a class="social-link instagram" href="#" data-label="Instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2.2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Zm5.1-3.7a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/>
+            </svg>
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- DOWNLOAD PASSWORD DIALOG -->
+
+<div class="download-password-overlay" id="downloadPasswordOverlay" aria-hidden="true">
+    <section class="download-password-panel" id="downloadPasswordPanel"
+             role="dialog" aria-modal="true" aria-labelledby="downloadPasswordTitle">
+        <button class="download-password-close" id="downloadPasswordClose"
+                type="button" aria-label="Close">×</button>
+
+        <h2 id="downloadPasswordTitle">Access Verification</h2>
+        <p>Enter the code to download the script.</p>
+
+        <form class="download-password-form" id="downloadPasswordForm">
+            <input class="download-password-input" id="downloadPasswordInput"
+                   type="password" placeholder="Enter code"
+                   autocomplete="off" aria-label="Access code">
+            <button class="download-password-submit" id="downloadPasswordSubmit"
+                    type="submit" aria-label="Verify access code">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h15M13 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </form>
+        <div class="download-password-error" id="downloadPasswordError"
+             role="alert" aria-live="polite">Incorrect password.</div>
+
+        <a class="download-confirmed-link" id="downloadConfirmedLink"
+           href="Nullify_v1.2.txt" download>Download Nullify</a>
+    </section>
+</div>
+
+
+<!-- DISCORD INVITE DIALOG -->
+
+<div class="discord-invite-overlay" id="discordInviteOverlay" aria-hidden="true">
+    <section class="discord-invite-panel" id="discordInvitePanel"
+             role="dialog" aria-modal="true" aria-labelledby="discordInviteTitle">
+        <button class="discord-invite-close" id="discordInviteClose"
+                type="button" aria-label="Close">×</button>
+
+        <h2 id="discordInviteTitle">Our Discord</h2>
+        <p>Join our community for more infos and updates!!</p>
+
+        <div class="discord-invite-row">
+            <input class="discord-invite-field" id="discordInviteField"
+                   type="text" value="https://discord.gg/7EGprw4Hy"
+                   readonly aria-label="Discord invite link">
+            <button class="discord-copy-button" id="discordCopyButton"
+                    type="button" aria-label="Copy Discord invite">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="8" y="8" width="13" height="13" rx="1.5"/>
+                    <path d="M16 5V3.8A1.8 1.8 0 0 0 14.2 2H4.8A1.8 1.8 0 0 0 3 3.8v9.4A1.8 1.8 0 0 0 4.8 15H6"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+</div>
+
+<!-- CHANGELOG -->
+
+
+<!-- MOD FEATURES MODAL -->
+<div class="mod-features-overlay" id="modFeaturesOverlay" aria-hidden="true">
+    <section class="mod-features-grid" role="dialog" aria-modal="true" aria-label="Nullify Mod Features">
+        <article class="mod-feature-card">
+            <span class="mod-feature-number">1</span>
+            <h3 class="mod-feature-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3l-7.2 1.1-9.9 9.9a2.1 2.1 0 0 0 0 3l3.1 3.1a2.1 2.1 0 0 0 3 0l9.9-9.9L21 3zM5.2 14.8l4 4M14.5 5.5l4 4"/></svg>
+                Combat
+            </h3>
+            <p>Contains macro features for healing, object placing and hat switching to enhance the gameplay for losers :)</p>
+        </article>
+
+        <article class="mod-feature-card">
+            <span class="mod-feature-number">2</span>
+            <h3 class="mod-feature-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.1.9 4 2.5 5.4L4 21l4.4-2.1c1.1.4 2.3.6 3.6.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/><path d="M17.5 16.5c.8 1.2 2.3 2 4 2.2l.5 2.3-3.2-1.1"/></svg>
+                Chat
+            </h3>
+            <p>Features such as Autochat and Dynamic Chat, allowing you to annoy other players.. &gt;:D</p>
+        </article>
+
+        <article class="mod-feature-card">
+            <span class="mod-feature-number">3</span>
+            <h3 class="mod-feature-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c5 0 9 4 9 9s-4 9-9 9-9-4-9-9 4-9 9-9z"/><circle cx="12" cy="12" r="3.2" fill="#090c13" stroke="#090c13"/></svg>
+                Visuals
+            </h3>
+            <p>Many visual features, such as Tracers, Night Mode, Weapons Range or Game Saturation, making your gameplay up to your likings!!</p>
+        </article>
+
+        <article class="mod-feature-card">
+            <span class="mod-feature-number">4</span>
+            <h3 class="mod-feature-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.2 2.2 2.5.5 1.8-1.5 2.3 2.3-1.5 1.8.5 2.5L21 11v3l-2.2 1.2-.5 2.5 1.5 1.8-2.3 2.3-1.8-1.5-2.5.5L12 22l-1.2-2.2-2.5-.5-1.8 1.5-2.3-2.3 1.5-1.8-.5-2.5L3 14v-3l2.2-1.2.5-2.5-1.5-1.8 2.3-2.3 1.8 1.5 2.5-.5L12 2z"/><circle cx="12" cy="12.5" r="3.2" fill="#090c13" stroke="#090c13"/></svg>
+                Misc
+            </h3>
+            <p>Mostly stuff to track your stats, FPS, Ping or even Time Played. Also makes the healing process more enjoyable :3</p>
+        </article>
+    </section>
+</div>
+
+<div class="changelog-overlay" id="changelogOverlay" aria-hidden="true">
+
+    <section class="changelog-panel" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
+
+        <header class="changelog-header">
+
+            <h2 id="changelogTitle">Changelog</h2>
+</header>
+
+        <article class="update-card">
+
+            <div class="update-title-row">
+                <h3 class="update-title">Update 1.3</h3>
+                <span class="update-date">29th Nov</span>
+            </div>
+
+            <div class="update-divider"><span></span></div>
+
+            <div class="update-entry">
+                <div class="update-entry-heading">
+                    <svg class="update-arrow" viewBox="0 0 28 20" aria-hidden="true">
+                        <path d="M0 7h15V0l13 10-13 10v-7H0z"/>
+                    </svg>
+                    <h3>New website look</h3>
+                </div>
+                <p>
+                    Whole website have been altered to make it look cleaner, better
+                    and show all of the important informations.
+                </p>
+            </div>
+
+            <div class="update-title-row update-title-row-next">
+                <h3 class="update-title">Update 1.2</h3>
+                <span class="update-date">28th Nov</span>
+            </div>
+
+            <div class="update-divider">
+                <span>Added</span>
+            </div>
+
+            <div class="update-entry">
+
+                <div class="update-entry-heading">
+
+                    <svg class="update-arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M0 7h15V0l13 10-13 10v-7H0z"/></svg>
+
+                    <h3>AFK Mode</h3>
+
+                </div>
+
+                <p>
+                    Periodically sends a custom, automated message to help prevent
+                    automatic kicks caused by inactivity.
+                </p>
+
+            </div>
+
+            <div class="update-entry">
+
+                <div class="update-entry-heading">
+
+                    <svg class="update-arrow" viewBox="0 0 28 20" aria-hidden="true"><path d="M0 7h15V0l13 10-13 10v-7H0z"/></svg>
+
+                    <h3>Panel Mod redesigned</h3>
+
+                </div>
+
+                <p>
+                    Redesigned the Nullify interface with improved visuals,
+                    smoother animations and a cleaner overall layout.
+                </p>
+
+            </div>
+
+        </article>
+
+    </section>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* =====================================
+   REUSABLE 3D TILT
+===================================== */
+
+function setupTilt(element) {
+
+    element.addEventListener("pointermove", (event) => {
+
+        if (event.pointerType === "touch") return;
+
+        const rect = element.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        element.style.setProperty("--rotate-x", `${rotateX}deg`);
+        element.style.setProperty("--rotate-y", `${rotateY}deg`);
+        element.style.setProperty("--mouse-x", `${x}px`);
+        element.style.setProperty("--mouse-y", `${y}px`);
+
+    });
+
+    element.addEventListener("pointerleave", () => {
+
+        element.style.setProperty("--rotate-x", "0deg");
+        element.style.setProperty("--rotate-y", "0deg");
+
+    });
+
+}
+
+
+/* =====================================
+   DOWNLOAD CARD INTERACTION
+===================================== */
+
+const card = document.getElementById("modCard");
+const textureCard = document.getElementById("textureCard");
+
+setupTilt(card);
+setupTilt(textureCard);
+
+card.style.setProperty("--rotate-x", "0deg");
+card.style.setProperty("--rotate-y", "0deg");
+textureCard.style.setProperty("--rotate-x", "0deg");
+textureCard.style.setProperty("--rotate-y", "0deg");
+
+
+
+
+/* =====================================
+   FAQ CARD INTERACTION
+===================================== */
+
+ document.querySelectorAll(".faq-card").forEach((faqCard) => {
+    setupTilt(faqCard);
+    faqCard.style.setProperty("--rotate-x", "0deg");
+    faqCard.style.setProperty("--rotate-y", "0deg");
+});
+
+
+/* =====================================
+   RECENT UPDATES INTERACTION
+===================================== */
+
+const changelogButton = document.getElementById("changelogButton");
+
+setupTilt(changelogButton);
+changelogButton.style.setProperty("--rotate-x", "0deg");
+changelogButton.style.setProperty("--rotate-y", "0deg");
+
+
+/* =====================================
+   MOD FEATURES BUTTON + CARD INTERACTION
+===================================== */
+
+const modFeaturesButton = document.getElementById("modFeaturesButton");
+const modFeaturesOverlay = document.getElementById("modFeaturesOverlay");
+let modFeaturesIsOpen = false;
+
+setupTilt(modFeaturesButton);
+modFeaturesButton.style.setProperty("--rotate-x", "0deg");
+modFeaturesButton.style.setProperty("--rotate-y", "0deg");
+
+document.querySelectorAll(".mod-feature-card").forEach((featureCard) => {
+    setupTilt(featureCard);
+    featureCard.style.setProperty("--rotate-x", "0deg");
+    featureCard.style.setProperty("--rotate-y", "0deg");
+});
+
+let modFeaturesTransitioning = false;
+const MODAL_FADE_MS = 520;
+
+function openModFeatures() {
+    if (modFeaturesIsOpen || modFeaturesTransitioning) return;
+
+    modFeaturesIsOpen = true;
+    document.body.style.overflow = "hidden";
+    modFeaturesOverlay.setAttribute("aria-hidden", "false");
+
+    // Add the active class on the next frame so the browser can animate
+    // from the hidden state instead of rendering the modal fully open.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            modFeaturesOverlay.classList.add("active");
+        });
+    });
+}
+
+function closeModFeatures() {
+    if (!modFeaturesIsOpen || modFeaturesTransitioning) return;
+
+    modFeaturesIsOpen = false;
+    modFeaturesTransitioning = true;
+    modFeaturesOverlay.classList.remove("active");
+    modFeaturesOverlay.setAttribute("aria-hidden", "true");
+
+    // Keep the overlay mounted and the page locked until the fade-out ends.
+    window.setTimeout(() => {
+        if (!changelogIsOpen) document.body.style.overflow = "";
+        modFeaturesTransitioning = false;
+        modFeaturesButton.focus();
+    }, MODAL_FADE_MS);
+}
+
+modFeaturesButton.addEventListener("click", openModFeatures);
+modFeaturesOverlay.addEventListener("click", (event) => {
+    if (event.target === modFeaturesOverlay) closeModFeatures();
+});
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modFeaturesIsOpen) closeModFeatures();
+});
+
+
+/* =====================================
+   CHANGELOG OPEN / CLOSE
+===================================== */
+
+const changelogOverlay = document.getElementById("changelogOverlay");
+
+let changelogIsOpen = false;
+let transitionRunning = false;
+
+function openChangelog() {
+    if (changelogIsOpen || transitionRunning) return;
+
+    changelogIsOpen = true;
+    transitionRunning = true;
+
+    document.body.classList.add("changelog-open");
+    document.body.style.overflow = "hidden";
+    changelogOverlay.setAttribute("aria-hidden", "false");
+
+    // Two animation frames guarantee a real hidden -> visible transition.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            changelogOverlay.classList.add("active");
+        });
+    });
+
+    window.setTimeout(() => {
+        transitionRunning = false;
+    }, 540);
+}
+
+function closeChangelog() {
+    if (!changelogIsOpen || transitionRunning) return;
+
+    transitionRunning = true;
+    changelogOverlay.classList.remove("active");
+    changelogOverlay.setAttribute("aria-hidden", "true");
+
+    // Do not restore the page/intro until the overlay has fully faded away.
+    window.setTimeout(() => {
+        document.body.classList.remove("changelog-open");
+        if (!modFeaturesIsOpen) document.body.style.overflow = "";
+        changelogIsOpen = false;
+
+        changelogButton.focus();
+        transitionRunning = false;
+    }, 540);
+}
+
+/* =====================================
+   EVENT LISTENERS
+===================================== */
+
+changelogButton.addEventListener("click", openChangelog);
+
+
+changelogOverlay.addEventListener("click", (event) => {
+
+    if (event.target === changelogOverlay) {
+        closeChangelog();
+    }
+
+});
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape" && changelogIsOpen) {
+        closeChangelog();
+    }
+
+});
+
+
+
+/* =====================================
+   DOWNLOAD PASSWORD VERIFICATION
+===================================== */
+
+const DOWNLOAD_ACCESS_CODE = "12345678";
+
+const downloadTrigger = document.getElementById("downloadTrigger");
+const downloadPasswordOverlay = document.getElementById("downloadPasswordOverlay");
+const downloadPasswordPanel = document.getElementById("downloadPasswordPanel");
+const downloadPasswordClose = document.getElementById("downloadPasswordClose");
+const downloadPasswordForm = document.getElementById("downloadPasswordForm");
+const downloadPasswordInput = document.getElementById("downloadPasswordInput");
+const downloadPasswordError = document.getElementById("downloadPasswordError");
+const downloadConfirmedLink = document.getElementById("downloadConfirmedLink");
+
+function openDownloadPassword() {
+    downloadPasswordPanel.classList.remove("verified", "is-error", "is-success");
+    downloadPasswordError.textContent = "";
+    downloadPasswordInput.value = "";
+    downloadPasswordOverlay.classList.add("active");
+    downloadPasswordOverlay.setAttribute("aria-hidden", "false");
+    setTimeout(() => downloadPasswordInput.focus(), 180);
+}
+
+function closeDownloadPassword() {
+    downloadPasswordOverlay.classList.remove("active");
+    downloadPasswordOverlay.setAttribute("aria-hidden", "true");
+}
+
+downloadTrigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    openDownloadPassword();
+});
+
+downloadPasswordClose.addEventListener("click", closeDownloadPassword);
+
+downloadPasswordOverlay.addEventListener("click", (event) => {
+    if (event.target === downloadPasswordOverlay) {
+        closeDownloadPassword();
+    }
+});
+
+// Give the verification card the same pointer-following tilt as the main download card.
+setupTilt(downloadPasswordPanel);
+downloadPasswordPanel.style.setProperty("--rotate-x", "0deg");
+downloadPasswordPanel.style.setProperty("--rotate-y", "0deg");
+
+downloadPasswordInput.addEventListener("input", () => {
+    downloadPasswordPanel.classList.remove("is-error");
+});
+
+downloadPasswordForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    // Clear the previous visual state before applying the new result.
+    downloadPasswordPanel.classList.remove("is-error", "is-success", "verified");
+
+    if (downloadPasswordInput.value === DOWNLOAD_ACCESS_CODE) {
+        downloadPasswordPanel.classList.add("is-success");
+        downloadPasswordPanel.classList.add("verified");
+        downloadPasswordError.textContent = "";
+        downloadPasswordInput.blur();
+    } else {
+        downloadPasswordPanel.classList.add("is-error");
+        downloadPasswordError.textContent = "Incorrect password.";
+        downloadPasswordInput.select();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && downloadPasswordOverlay.classList.contains("active")) {
+        closeDownloadPassword();
+    }
+});
+
+
+
+/* =====================================
+   SOCIAL LINKS / DISCORD INVITE
+===================================== */
+
+const discordSocialLink = document.querySelector(".social-link.discord");
+const discordInviteOverlay = document.getElementById("discordInviteOverlay");
+const discordInvitePanel = document.getElementById("discordInvitePanel");
+const discordInviteClose = document.getElementById("discordInviteClose");
+const discordInviteField = document.getElementById("discordInviteField");
+const discordCopyButton = document.getElementById("discordCopyButton");
+
+function openDiscordInvite() {
+    discordInviteOverlay.classList.add("active");
+    discordInviteOverlay.setAttribute("aria-hidden", "false");
+    setTimeout(() => discordInviteClose.focus(), 180);
+}
+
+function closeDiscordInvite() {
+    discordInviteOverlay.classList.remove("active");
+    discordInviteOverlay.setAttribute("aria-hidden", "true");
+    discordCopyButton.classList.remove("copied");
+    discordCopyButton.setAttribute("aria-label", "Copy Discord invite");
+}
+
+discordSocialLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    openDiscordInvite();
+});
+
+discordInviteClose.addEventListener("click", closeDiscordInvite);
+
+discordInviteOverlay.addEventListener("click", (event) => {
+    if (event.target === discordInviteOverlay) {
+        closeDiscordInvite();
+    }
+});
+
+setupTilt(discordInvitePanel);
+discordInvitePanel.style.setProperty("--rotate-x", "0deg");
+discordInvitePanel.style.setProperty("--rotate-y", "0deg");
+
+discordCopyButton.addEventListener("click", async () => {
+    const invite = discordInviteField.value;
+
+    try {
+        await navigator.clipboard.writeText(invite);
+    } catch (error) {
+        discordInviteField.focus();
+        discordInviteField.select();
+        document.execCommand("copy");
+    }
+
+    discordCopyButton.classList.add("copied");
+    discordCopyButton.setAttribute("aria-label", "Copied!");
+    discordCopyButton.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 12 4.5 4.5L19 7"/>
+        </svg>
+    `;
+
+    setTimeout(() => {
+        discordCopyButton.classList.remove("copied");
+        discordCopyButton.setAttribute("aria-label", "Copy Discord invite");
+        discordCopyButton.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="1.5"/>
+                <path d="M16 5V3.8A1.8 1.8 0 0 0 14.2 2H4.8A1.8 1.8 0 0 0 3 3.8v9.4A1.8 1.8 0 0 0 4.8 15H6"/>
+            </svg>
+        `;
+    }, 1500);
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && discordInviteOverlay.classList.contains("active")) {
+        closeDiscordInvite();
+    }
+});
+
+
+</script>
+
+
+<!-- CREATOR SIGNATURE -->
+<div class="creator-signature" aria-label="Made by NSX">
+    <span class="made-by">Made by -</span>
+    <span class="creator-name">NSX</span>
+</div>
+
+<!-- NULLY — FLOATING MASCOT -->
+<div class="nully-companion" aria-label="Nully, the Nullify mascot">
+    <img src="Nully_Mascot.png" alt="Nully, the little Nullify blob demon" draggable="false">
+</div>
+
+</body>
+</html>
