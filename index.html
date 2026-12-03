@@ -2848,7 +2848,8 @@ body.changelog-open .intro-title {
 
 /* Only the SVG grows and glows when hovered. */
 .header-tool-button .changelog-icon,
-.header-tool-button .mod-features-icon {
+.header-tool-button .mod-features-icon,
+.header-tool-button .update-ideas-icon {
     display: block;
     transform: scale(1);
     transform-origin: center;
@@ -2856,7 +2857,8 @@ body.changelog-open .intro-title {
 }
 
 .header-tool-button:hover .changelog-icon,
-.header-tool-button:hover .mod-features-icon {
+.header-tool-button:hover .mod-features-icon,
+.header-tool-button:hover .update-ideas-icon {
     transform: scale(1.24);
     filter: drop-shadow(0 0 7px rgba(255,255,255,.85));
 }
@@ -2928,10 +2930,13 @@ body.changelog-open .intro-title {
 @media (prefers-reduced-motion: reduce) {
     .header-tool-button .changelog-icon,
     .header-tool-button .mod-features-icon,
+    .header-tool-button .update-ideas-icon,
     .changelog-overlay,
     .mod-features-overlay,
+    .update-ideas-overlay,
     .changelog-panel,
-    .mod-features-grid {
+    .mod-features-grid,
+    .update-ideas-panel {
         transition-duration: .01ms !important;
     }
 }
@@ -2999,6 +3004,268 @@ body.changelog-open .intro-title {
     .mod-features-grid {
         transition-duration: .01ms !important;
     }
+}
+
+
+
+/* =====================================
+   UPDATE IDEAS BUTTON + MODAL
+===================================== */
+
+.header-tool-button .update-ideas-icon {
+    width: 23px;
+    height: 23px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.update-ideas-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10020;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(2,4,10,.78);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity .5s ease,
+        visibility 0s linear .5s,
+        -webkit-backdrop-filter .5s ease,
+        backdrop-filter .5s ease !important;
+    will-change: opacity, backdrop-filter;
+}
+
+.update-ideas-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity .5s ease,
+        visibility 0s linear 0s,
+        -webkit-backdrop-filter .5s ease,
+        backdrop-filter .5s ease !important;
+}
+
+.update-ideas-panel {
+    width: min(100%, 700px);
+    max-height: min(760px, 88vh);
+    padding: 27px 39px 38px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #080b12;
+    border: 1px solid rgba(120,135,165,.34);
+    border-radius: 13px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.5), 0 0 35px rgba(50,105,230,.10);
+    will-change: opacity, transform, filter;
+    transition:
+        opacity .42s ease,
+        transform .52s cubic-bezier(.2,.75,.25,1),
+        filter .42s ease !important;
+}
+
+.update-ideas-overlay:not(.active) .update-ideas-panel {
+    opacity: 0;
+    transform: translateY(18px) scale(.768);
+    filter: blur(6px);
+}
+
+.update-ideas-overlay.active .update-ideas-panel {
+    opacity: 1;
+    transform: translateY(0) scale(.8);
+    filter: blur(0);
+}
+
+.update-ideas-header {
+    padding: 0 0 29px;
+}
+
+.update-ideas-header h2 {
+    color: #fff;
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.update-idea-title {
+    margin: 0;
+    color: #fff;
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+.update-idea-divider {
+    height: 1px;
+    margin: 13px 0 18px;
+    background: linear-gradient(90deg, rgba(110,160,255,.02),
+                rgba(110,160,255,.42), rgba(110,160,255,.04));
+}
+
+.update-idea-details {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 13px;
+}
+
+.update-idea-icon-placeholder {
+    flex: 0 0 104px;
+    width: 104px;
+    height: 104px;
+    background: #d3d3d3;
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.update-idea-copy {
+    min-width: 0;
+    color: rgba(225,230,240,.76);
+    font-size: 21px;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+.update-idea-copy p + p {
+    margin-top: 2px;
+}
+
+.update-idea-copy span {
+    color: #f1f3f8;
+}
+
+.update-idea-visual-title {
+    margin: 26px 0 18px 13px;
+    color: rgba(235,239,247,.94);
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.update-idea-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 0 5px;
+}
+
+.update-idea-image-placeholder {
+    width: 100%;
+    aspect-ratio: 1.59 / 1;
+    min-height: 120px;
+    background: #d3d3d3;
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+@media (max-width: 600px) {
+    .header-tool-button .update-ideas-icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .update-ideas-overlay {
+        padding: 14px;
+    }
+
+    .update-ideas-panel {
+        width: 100%;
+        max-height: 84vh;
+        padding: 22px 18px 25px;
+    }
+
+    .update-ideas-header {
+        padding-bottom: 23px;
+    }
+
+    .update-ideas-header h2 {
+        font-size: 25px;
+    }
+
+    .update-idea-title {
+        font-size: 21px;
+    }
+
+    .update-idea-details {
+        gap: 12px;
+        padding: 0 3px;
+    }
+
+    .update-idea-icon-placeholder {
+        flex-basis: 76px;
+        width: 76px;
+        height: 76px;
+    }
+
+    .update-idea-copy {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .update-idea-visual-title {
+        margin: 22px 0 13px 3px;
+        font-size: 17px;
+    }
+
+    .update-idea-images {
+        gap: 10px;
+        padding: 0;
+    }
+
+    .update-idea-image-placeholder {
+        min-height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .update-ideas-overlay,
+    .update-ideas-panel {
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* =====================================
+   CHANGELOG — SLIM CUSTOM SCROLLBAR
+===================================== */
+.changelog-panel {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(115, 145, 190, .48) transparent;
+    scrollbar-gutter: stable;
+}
+
+.changelog-panel::-webkit-scrollbar {
+    width: 5px;
+}
+
+.changelog-panel::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 10px 0;
+}
+
+.changelog-panel::-webkit-scrollbar-thumb {
+    background: rgba(115, 145, 190, .42);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    transition: background .25s ease;
+}
+
+.changelog-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(135, 175, 235, .72);
+    background-clip: padding-box;
+}
+
+.changelog-panel::-webkit-scrollbar-corner {
+    background: transparent;
 }
 
 </style>
@@ -3149,6 +3416,15 @@ body.changelog-open .intro-title {
             <path d="M19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1L19 15z"/>
         </svg>
         <span>Mod Features</span>
+    </button>
+
+    <button class="update-ideas-button header-tool-button" type="button" id="updateIdeasButton"
+            aria-haspopup="dialog" aria-controls="updateIdeasOverlay"
+            data-label="Update Ideas" aria-label="Update Ideas">
+        <svg class="update-ideas-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18h6M10 22h4M8.2 14.5A6.5 6.5 0 1 1 15.8 14.5c-.9.7-1.3 1.5-1.5 2.5h-4.6c-.2-1-.6-1.8-1.5-2.5Z"/>
+            <path d="M12 2V.8M4.6 4.6l-.9-.9M19.4 4.6l.9-.9M2 12H.8M23.2 12H22"/>
+        </svg>
     </button>
 </nav>
 
@@ -3312,6 +3588,35 @@ body.changelog-open .intro-title {
     </section>
 </div>
 
+<!-- UPDATE IDEAS MODAL -->
+<div class="update-ideas-overlay" id="updateIdeasOverlay" aria-hidden="true">
+    <section class="update-ideas-panel" role="dialog" aria-modal="true"
+             aria-labelledby="updateIdeasTitle">
+        <header class="update-ideas-header">
+            <h2 id="updateIdeasTitle">Sploop.io - Update Ideas</h2>
+        </header>
+
+        <article class="update-idea-entry">
+            <h3 class="update-idea-title">New Hat!! - Miner Hat</h3>
+            <div class="update-idea-divider"></div>
+
+            <div class="update-idea-details">
+                <div class="update-idea-icon-placeholder" role="img" aria-label="Hat image placeholder"></div>
+                <div class="update-idea-copy">
+                    <p><span>Price:</span> 5500 Gold</p>
+                    <p><span>Ability:</span> Gains double the amount of gold from Gold and Ruby Ores.</p>
+                </div>
+            </div>
+
+            <h4 class="update-idea-visual-title">In-Game Visualization:</h4>
+            <div class="update-idea-images">
+                <div class="update-idea-image-placeholder" role="img" aria-label="In-game image placeholder"></div>
+                <div class="update-idea-image-placeholder" role="img" aria-label="In-game image placeholder"></div>
+            </div>
+        </article>
+    </section>
+</div>
+
 <div class="changelog-overlay" id="changelogOverlay" aria-hidden="true">
 
     <section class="changelog-panel" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
@@ -3324,6 +3629,26 @@ body.changelog-open .intro-title {
         <article class="update-card">
 
             <div class="update-title-row">
+                <h3 class="update-title">Update 1.4</h3>
+                <span class="update-date">3rd Dec</span>
+            </div>
+
+            <div class="update-divider"><span></span></div>
+
+            <div class="update-entry">
+                <div class="update-entry-heading">
+                    <svg class="update-arrow" viewBox="0 0 28 20" aria-hidden="true">
+                        <path d="M0 7h15V0l13 10-13 10v-7H0z"/>
+                    </svg>
+                    <h3>Update Ideas</h3>
+                </div>
+                <p>
+                    Introduced a dedicated section showcasing original Sploop.io
+                    feature concepts and proposals for potential future implementation.
+                </p>
+            </div>
+
+            <div class="update-title-row update-title-row-next">
                 <h3 class="update-title">Update 1.3</h3>
                 <span class="update-date">29th Nov</span>
             </div>
@@ -3524,7 +3849,7 @@ function closeModFeatures() {
 
     // Keep the overlay mounted and the page locked until the fade-out ends.
     window.setTimeout(() => {
-        if (!changelogIsOpen) document.body.style.overflow = "";
+        if (!changelogIsOpen && !updateIdeasIsOpen) document.body.style.overflow = "";
         modFeaturesTransitioning = false;
         modFeaturesButton.focus();
     }, MODAL_FADE_MS);
@@ -3538,6 +3863,67 @@ document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && modFeaturesIsOpen) closeModFeatures();
 });
 
+
+/* =====================================
+   UPDATE IDEAS OPEN / CLOSE
+===================================== */
+
+const updateIdeasButton = document.getElementById("updateIdeasButton");
+const updateIdeasOverlay = document.getElementById("updateIdeasOverlay");
+let updateIdeasIsOpen = false;
+let updateIdeasTransitioning = false;
+const UPDATE_IDEAS_FADE_MS = 540;
+
+function openUpdateIdeas() {
+    if (updateIdeasIsOpen || updateIdeasTransitioning) return;
+
+    updateIdeasIsOpen = true;
+    updateIdeasTransitioning = true;
+    document.body.style.overflow = "hidden";
+    updateIdeasOverlay.setAttribute("aria-hidden", "false");
+
+    // Identical to Changelog: two animation frames ensure a real hidden -> visible transition.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            updateIdeasOverlay.classList.add("active");
+        });
+    });
+
+    window.setTimeout(() => {
+        updateIdeasTransitioning = false;
+    }, 540);
+}
+
+function closeUpdateIdeas() {
+    if (!updateIdeasIsOpen || updateIdeasTransitioning) return;
+
+    updateIdeasTransitioning = true;
+    updateIdeasOverlay.classList.remove("active");
+    updateIdeasOverlay.setAttribute("aria-hidden", "true");
+
+    // Keep the overlay mounted until the exact Changelog fade-out has finished.
+    window.setTimeout(() => {
+        if (!changelogIsOpen && !modFeaturesIsOpen) {
+            document.body.style.overflow = "";
+        }
+        updateIdeasIsOpen = false;
+        updateIdeasTransitioning = false;
+        updateIdeasButton.focus();
+    }, 540);
+}
+
+setupTilt(updateIdeasButton);
+updateIdeasButton.style.setProperty("--rotate-x", "0deg");
+updateIdeasButton.style.setProperty("--rotate-y", "0deg");
+
+updateIdeasButton.addEventListener("click", openUpdateIdeas);
+updateIdeasOverlay.addEventListener("click", (event) => {
+    if (event.target === updateIdeasOverlay) closeUpdateIdeas();
+});
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && updateIdeasIsOpen) closeUpdateIdeas();
+});
 
 /* =====================================
    CHANGELOG OPEN / CLOSE
@@ -3580,7 +3966,7 @@ function closeChangelog() {
     // Do not restore the page/intro until the overlay has fully faded away.
     window.setTimeout(() => {
         document.body.classList.remove("changelog-open");
-        if (!modFeaturesIsOpen) document.body.style.overflow = "";
+        if (!modFeaturesIsOpen && !updateIdeasIsOpen) document.body.style.overflow = "";
         changelogIsOpen = false;
 
         changelogButton.focus();
