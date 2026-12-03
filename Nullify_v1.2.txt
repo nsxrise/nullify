@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Nullify
 // @namespace    NsX
-// @version      1.2
+// @version      1.3
 // @description  Custom Sploop.io modifications
 // @match        https://sploop.io/*
 // @grant        none
@@ -69,6 +69,9 @@
         cps: false,
         timePlayed: false,
         gameSaturation: 1.00,
+        gameTilt: false,
+        windowScale: 85,
+        gameGlowColor: '#4187F5',
         menuOpacity: 0.82
     };
 
@@ -181,7 +184,8 @@
             { id: 'ping', name: 'Show Ping' },
             { id: 'timePlayed', name: 'Time Played' },
             { section: 'Gameplay' },
-            { id: 'afkMode', name: 'AFK Mode' }
+            { id: 'afkMode', name: 'AFK Mode' },
+            { id: 'gameTilt', name: 'Game Tilt', custom: true }
         ]
     };
 
@@ -236,11 +240,12 @@
             gap:8px;
             padding:6px 12px;
             margin:0 0 3px;
-            border:3px solid rgba(30,42,64,.98);
+            border:3px solid rgba(35,61,99,.92);
             border-radius:10px;
-            background:rgba(8,12,22,var(--nsx-menu-opacity,.82));
-            box-shadow:0 5px 12px rgba(0,0,0,.25),
-                       inset 0 1px 0 rgba(255,255,255,.04);
+            background:linear-gradient(135deg,rgba(5,9,18,var(--nsx-menu-opacity,.82)) 0%,rgba(8,15,30,var(--nsx-menu-opacity,.82)) 58%,rgba(10,22,43,var(--nsx-menu-opacity,.82)) 100%);
+            box-shadow:0 5px 16px rgba(0,0,0,.38),
+                       0 0 22px rgba(35,105,210,.10),
+                       inset 0 1px 0 rgba(150,190,255,.045);
             backdrop-filter:blur(5px);
             -webkit-backdrop-filter:blur(5px);
             transform:scale(1);
@@ -332,11 +337,12 @@
             width:100%;
             min-height:360px;
             box-sizing:border-box;
-            background:rgba(8,12,22,var(--nsx-menu-opacity,.82));
-            border:3px solid rgba(30,42,64,.98);
+            background:linear-gradient(135deg,rgba(5,9,18,var(--nsx-menu-opacity,.82)) 0%,rgba(8,15,30,var(--nsx-menu-opacity,.82)) 58%,rgba(10,22,43,var(--nsx-menu-opacity,.82)) 100%);
+            border:3px solid rgba(35,61,99,.92);
             border-radius:10px;
-            box-shadow:0 5px 12px rgba(0,0,0,.25),
-                       inset 0 1px 0 rgba(255,255,255,.04);
+            box-shadow:0 5px 16px rgba(0,0,0,.38),
+                       0 0 22px rgba(35,105,210,.10),
+                       inset 0 1px 0 rgba(150,190,255,.045);
             padding:15px;
             pointer-events:auto;
             backdrop-filter:blur(5px);
@@ -355,10 +361,10 @@
             width:100%;
             min-width:0;
             height:39px;
-            border:1px solid rgba(91,123,181,.30);
+            border:1px solid rgba(70,112,177,.34);
             border-radius:7px;
-            background:rgba(25,39,64,.72);
-            color:#C5D2E8;
+            background:rgba(13,25,45,.82);
+            color:#C8D8F2;
             font-family:'Baloo 2',sans-serif;
             font-size:16px;
             font-weight:800;
@@ -375,29 +381,29 @@
         }
 
         #${ID} .nsx-tab:hover {
-            background:rgba(53,78,122,.82);
-            border-color:rgba(117,157,226,.62);
+            background:rgba(28,57,100,.88);
+            border-color:rgba(95,155,245,.68);
             color:#FFF;
             transform:scale(1.025);
             z-index:2;
             box-shadow:
-                0 0 0 2px rgba(100,145,220,.12),
-                0 0 13px rgba(76,120,210,.28),
+                0 0 0 2px rgba(70,135,235,.14),
+                0 0 15px rgba(48,120,235,.30),
                 0 3px 8px rgba(0,0,0,.22);
         }
 
         #${ID} .nsx-tab.active {
-            background:rgba(55,82,135,.76);
-            border-color:rgba(124,163,232,.72);
+            background:rgba(31,69,125,.82);
+            border-color:rgba(105,165,255,.76);
             color:#FFF;
         }
 
         #${ID} .nsx-tab.active:hover {
-            background:rgba(68,99,161,.88);
-            border-color:rgba(150,184,245,.82);
+            background:rgba(38,82,145,.92);
+            border-color:rgba(135,185,255,.88);
             box-shadow:
-                0 0 0 2px rgba(120,160,235,.14),
-                0 0 14px rgba(85,130,230,.34),
+                0 0 0 2px rgba(100,160,255,.16),
+                0 0 16px rgba(55,130,255,.38),
                 0 3px 8px rgba(0,0,0,.22);
         }
 
@@ -414,7 +420,7 @@
             overflow-x:hidden;
             padding-right:5px;
             scrollbar-width:thin;
-            scrollbar-color:rgba(100,137,197,.72) rgba(12,19,32,.65);
+            scrollbar-color:rgba(65,125,210,.78) rgba(5,11,22,.78);
         }
 
         #${ID} .nsx-features.nsx-scrollable::-webkit-scrollbar {
@@ -422,17 +428,17 @@
         }
 
         #${ID} .nsx-features.nsx-scrollable::-webkit-scrollbar-track {
-            background:rgba(12,19,32,.65);
+            background:rgba(5,11,22,.78);
             border-radius:8px;
         }
 
         #${ID} .nsx-features.nsx-scrollable::-webkit-scrollbar-thumb {
-            background:rgba(100,137,197,.72);
+            background:rgba(65,125,210,.78);
             border-radius:8px;
         }
 
         #${ID} .nsx-features.nsx-scrollable::-webkit-scrollbar-thumb:hover {
-            background:rgba(145,177,229,.9);
+            background:rgba(115,170,245,.95);
         }
 
         #${ID} .nsx-section-divider {
@@ -462,15 +468,15 @@
             justify-content:space-between;
             gap:10px;
             padding:10px 12px;
-            background:rgba(27,42,67,.76);
-            border:1px solid rgba(83,111,157,.42);
+            background:linear-gradient(110deg,rgba(13,24,42,.94),rgba(16,31,54,.88));
+            border:1px solid rgba(58,94,148,.48);
             border-radius:8px;
             transition:background 180ms ease,border-color 180ms ease;
         }
 
         #${ID} .nsx-card:hover {
-            background:rgba(39,60,94,.88);
-            border-color:rgba(112,151,213,.62);
+            background:linear-gradient(110deg,rgba(17,34,60,.98),rgba(22,44,76,.94));
+            border-color:rgba(85,145,225,.68);
         }
 
         #${ID} .nsx-feature-name {
@@ -493,30 +499,6 @@
             flex-shrink:0;
         }
 
-        #${ID} .nsx-status {
-            min-width:57px;
-            text-align:center;
-            font-family:'Baloo 2',sans-serif;
-            font-size:14px;
-            font-weight:800;
-            line-height:1;
-            padding:4px 5px;
-            border:1px solid transparent;
-            border-radius:5px;
-        }
-
-        #${ID} .nsx-status.active {
-            color:#9BCB62;
-            background:rgba(155,203,98,.25);
-            border-color:rgba(155,203,98,.25);
-        }
-
-        #${ID} .nsx-status.inactive {
-            color:#D76C65;
-            background:rgba(215,108,101,.25);
-            border-color:rgba(215,108,101,.25);
-        }
-
         #${ID} .nsx-toggle {
             position:relative;
             width:43px;
@@ -525,7 +507,7 @@
             padding:0;
             border:2px solid #202327;
             border-radius:20px;
-            background:#41464B;
+            background:#27364D;
             cursor:pointer;
             outline:none;
             transition:
@@ -556,8 +538,8 @@
         }
 
         #${ID} .nsx-toggle.active {
-            background:#C8CDD1;
-            box-shadow:inset 0 1px 3px rgba(0,0,0,.22), 0 0 5px rgba(200,205,209,.12);
+            background:#5D91DF;
+            box-shadow:inset 0 1px 3px rgba(0,0,0,.22), 0 0 8px rgba(65,135,245,.30);
         }
 
         #${ID} .nsx-toggle.active::after {
@@ -613,8 +595,8 @@
         }
 
         #${ID} .nsx-title-input:focus {
-            border-color:rgba(155,203,98,.8);
-            box-shadow:0 0 0 2px rgba(155,203,98,.12);
+            border-color:rgba(85,145,235,.82);
+            box-shadow:0 0 0 2px rgba(65,130,235,.16);
         }
 
         #${ID} .nsx-title-color-row {
@@ -672,8 +654,8 @@
         }
 
         #${ID} .nsx-autochat-input:focus {
-            border-color:rgba(155,203,98,.8);
-            box-shadow:0 0 0 2px rgba(155,203,98,.12);
+            border-color:rgba(85,145,235,.82);
+            box-shadow:0 0 0 2px rgba(65,130,235,.16);
         }
 
         #${ID} .nsx-autochat-save {
@@ -1263,6 +1245,147 @@
             filter:brightness(.55) saturate(calc(var(--nsx-game-saturation,1) * .8));
         }
 
+
+        /* NULLIFY — FLOATING GAME TILT */
+        #nsx-floating-background {
+            position:fixed;
+            inset:0;
+            z-index:999980;
+            overflow:hidden;
+            background:#000;
+            pointer-events:none;
+            opacity:0;
+            visibility:hidden;
+            transition:opacity 180ms ease,visibility 180ms ease;
+        }
+        #nsx-floating-background.active {
+            opacity:1;
+            visibility:visible;
+        }
+        #nsx-floating-background {
+            isolation:isolate;
+        }
+        #nsx-floating-background .nsx-floating-logo {
+            position:absolute !important;
+            display:block !important;
+            width:clamp(112px,14vw,190px) !important;
+            height:auto !important;
+            max-width:none !important;
+            max-height:none !important;
+            object-fit:contain;
+            opacity:.15 !important;
+            visibility:visible !important;
+            z-index:1;
+            pointer-events:none;
+            filter:drop-shadow(0 0 24px rgba(80,145,255,.28));
+            user-select:none;
+            -webkit-user-drag:none;
+            will-change:transform;
+        }
+        #nsx-floating-background .nsx-floating-logo.logo-a {
+            left:10vw;
+            top:18vh;
+            animation:nsx-logo-drift-a 19s ease-in-out infinite alternate;
+        }
+        #nsx-floating-background .nsx-floating-logo.logo-b {
+            right:9vw;
+            bottom:15vh;
+            animation:nsx-logo-drift-b 23s ease-in-out infinite alternate;
+            animation-delay:-8s;
+            width:clamp(96px,11vw,155px) !important;
+        }
+        #nsx-floating-background .nsx-floating-logo.logo-c {
+            left:52%;
+            top:9vh;
+            animation:nsx-logo-drift-c 27s ease-in-out infinite alternate;
+            animation-delay:-13s;
+            width:clamp(76px,9vw,125px) !important;
+        }
+        @keyframes nsx-logo-drift-a {
+            0%   { transform:translate3d(-1vw,0,0) rotate(-12deg) scale(.92); }
+            50%  { transform:translate3d(13vw,9vh,0) rotate(8deg) scale(1.08); }
+            100% { transform:translate3d(3vw,17vh,0) rotate(-5deg) scale(.98); }
+        }
+        @keyframes nsx-logo-drift-b {
+            0%   { transform:translate3d(0,0,0) rotate(11deg) scale(1); }
+            50%  { transform:translate3d(-15vw,-11vh,0) rotate(-9deg) scale(.9); }
+            100% { transform:translate3d(-5vw,-19vh,0) rotate(6deg) scale(1.06); }
+        }
+        @keyframes nsx-logo-drift-c {
+            0%   { transform:translate3d(0,0,0) rotate(-8deg) scale(.94); }
+            50%  { transform:translate3d(17vw,4vh,0) rotate(12deg) scale(1.1); }
+            100% { transform:translate3d(8vw,13vh,0) rotate(-4deg) scale(1); }
+        }
+        #nsx-floating-frame {
+            position:fixed;
+            z-index:999981;
+            left:50%;
+            top:50%;
+            display:block;
+            overflow:hidden;
+            transform:translate(-50%,-50%) perspective(1400px) rotateX(0deg) rotateY(0deg);
+            transform-style:preserve-3d;
+            transform-origin:center center;
+            border:1px solid rgba(135,155,190,.28);
+            border-radius:5px;
+            background:#000;
+            box-shadow:
+                0 24px 75px rgba(0,0,0,.62),
+                0 0 18px rgba(65,135,245,.42),
+                0 0 42px rgba(45,115,235,.30),
+                0 0 88px rgba(35,95,210,.20);
+            will-change:transform,width,height;
+            transition:width 180ms ease,height 180ms ease,border-color 180ms ease,box-shadow 180ms ease;
+        }
+        #nsx-floating-frame.nsx-tilting {
+            transition:width 180ms ease,height 180ms ease,border-color 180ms ease,box-shadow 180ms ease;
+        }
+        #nsx-floating-frame canvas {
+            display:block !important;
+            width:100% !important;
+            height:100% !important;
+            max-width:none !important;
+            max-height:none !important;
+        }
+        #${ID} .nsx-game-tilt-card {
+            min-height:166px;
+            height:auto;
+            flex:0 0 auto;
+            box-sizing:border-box;
+            overflow:visible;
+            display:flex;
+            flex-direction:column;
+            align-items:stretch;
+            gap:0;
+            padding:10px 12px;
+        }
+        #${ID} .nsx-game-tilt-top {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            min-height:37px;
+        }
+        #${ID} .nsx-game-tilt-divider {
+            width:100%;
+            height:1px;
+            margin:7px 0 10px;
+            background:rgba(220,225,230,.35);
+            border:0;
+        }
+        #${ID} .nsx-game-tilt-setting {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:12px;
+            min-height:34px;
+        }
+        #${ID} .nsx-game-tilt-setting + .nsx-game-tilt-setting {
+            margin-top:7px;
+        }
+        #${ID} .nsx-game-tilt-setting .nsx-color-label {
+            white-space:nowrap;
+        }
+
         @media(max-width:550px) {
             #${ID} .nsx-panel {
                 min-height:340px;
@@ -1399,14 +1522,14 @@
     creatorWidget.id = 'nsx-creator-widget';
     creatorWidget.innerHTML = `
         <div class="nsx-social-item" id="nsx-changelog-item">
-            <div class="nsx-hover-card" id="nsx-version-card" role="status" aria-label="Current version v1.2">
+            <div class="nsx-hover-card" id="nsx-version-card" role="status" aria-label="Current version v1.5">
                 <div class="nsx-hover-copy">
                     <span class="nsx-hover-label">Current version:</span>
-                    <span class="nsx-hover-value">v1.2</span>
+                    <span class="nsx-hover-value">v1.5</span>
                 </div>
             </div>
             <button class="nsx-social-button" id="nsx-changelog-button" type="button"
-                aria-label="Current version v1.2" title="Current version">
+                aria-label="Current version v1.5" title="Current version">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M6 2.75h8.2L20.5 9v11.25A1.75 1.75 0 0 1 18.75 22h-12A1.75 1.75 0 0 1 5 20.25V4.5a1.75 1.75 0 0 1 1-1.58V2.75Zm7.5 1.9v4.1h4.1l-4.1-4.1ZM8 11.2a.9.9 0 0 0 0 1.8h8a.9.9 0 0 0 0-1.8H8Zm0 3.5a.9.9 0 0 0 0 1.8h8a.9.9 0 0 0 0-1.8H8Zm0 3.5a.9.9 0 0 0 0 1.8h5.2a.9.9 0 0 0 0-1.8H8Z"/>
                     <path d="M3 7.2v13.05c0 .97.78 1.75 1.75 1.75H17v-1.8H4.8V7.2H3Z"/>
@@ -1439,6 +1562,199 @@
 
     const featureList = menu.querySelector('#nsx-feature-list');
     const panel = menu.querySelector('.nsx-panel');
+
+
+    // =========================
+    // FLOATING GAME TILT
+    // =========================
+
+    let floatingBackground = null;
+    let floatingFrame = null;
+    let floatingCanvas = null;
+    let floatingPlaceholder = null;
+    let floatingOriginalParent = null;
+    let floatingOriginalNextSibling = null;
+    let floatingOriginalStyle = null;
+    let floatingAspectRatio = 16 / 9;
+    let floatingRetryTimer = null;
+
+    function updateFloatingFrameSize() {
+        if (!floatingFrame || !floatingCanvas) return;
+
+        const scale = Math.min(100, Math.max(50, Number(settings.windowScale) || 85)) / 100;
+        const maxWidth = window.innerWidth * scale;
+        const maxHeight = window.innerHeight * scale;
+        let width = maxWidth;
+        let height = width / floatingAspectRatio;
+
+        if (height > maxHeight) {
+            height = maxHeight;
+            width = height * floatingAspectRatio;
+        }
+
+        floatingFrame.style.width = `${Math.round(width)}px`;
+        floatingFrame.style.height = `${Math.round(height)}px`;
+    }
+
+    function updateFloatingBackground() {
+        if (floatingBackground) floatingBackground.style.backgroundColor = '#000000';
+    }
+
+    function updateFloatingGlow() {
+        const color = /^#[0-9a-f]{6}$/i.test(settings.gameGlowColor)
+            ? settings.gameGlowColor
+            : '#4187F5';
+        const red = parseInt(color.slice(1, 3), 16);
+        const green = parseInt(color.slice(3, 5), 16);
+        const blue = parseInt(color.slice(5, 7), 16);
+        const rgba = (alpha) => `rgba(${red},${green},${blue},${alpha})`;
+
+        if (floatingFrame) {
+            floatingFrame.style.borderColor = rgba(.48);
+            floatingFrame.style.boxShadow = [
+                '0 24px 75px rgba(0,0,0,.62)',
+                `0 0 18px ${rgba(.48)}`,
+                `0 0 42px ${rgba(.34)}`,
+                `0 0 88px ${rgba(.22)}`
+            ].join(',');
+        }
+    }
+
+    function handleFloatingTilt(event) {
+        if (!settings.gameTilt || !floatingFrame) return;
+
+        const normalizedX = (event.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+        const normalizedY = (event.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+        const rotateY = normalizedX * 9;
+        const rotateX = normalizedY * -7;
+
+        floatingFrame.style.transform =
+            `translate(-50%,-50%) perspective(1400px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    }
+
+    function resetFloatingTilt() {
+        if (!floatingFrame) return;
+        floatingFrame.style.transform =
+            'translate(-50%,-50%) perspective(1400px) rotateX(0deg) rotateY(0deg)';
+    }
+
+    function deactivateFloatingMode() {
+        if (floatingRetryTimer) {
+            clearInterval(floatingRetryTimer);
+            floatingRetryTimer = null;
+        }
+
+        if (floatingCanvas && floatingPlaceholder?.parentNode) {
+            floatingPlaceholder.parentNode.insertBefore(floatingCanvas, floatingPlaceholder);
+            floatingPlaceholder.remove();
+        } else if (floatingCanvas && floatingOriginalParent?.isConnected) {
+            floatingOriginalParent.insertBefore(
+                floatingCanvas,
+                floatingOriginalNextSibling?.parentNode === floatingOriginalParent
+                    ? floatingOriginalNextSibling
+                    : null
+            );
+        }
+
+        if (floatingCanvas) {
+            if (floatingOriginalStyle === null) floatingCanvas.removeAttribute('style');
+            else floatingCanvas.setAttribute('style', floatingOriginalStyle);
+        }
+
+        floatingBackground?.remove();
+        floatingFrame?.remove();
+
+        floatingBackground = null;
+        floatingFrame = null;
+        floatingCanvas = null;
+        floatingPlaceholder = null;
+        floatingOriginalParent = null;
+        floatingOriginalNextSibling = null;
+        floatingOriginalStyle = null;
+    }
+
+    function activateFloatingMode() {
+        if (!settings.gameTilt || floatingFrame) return;
+
+        const canvas = document.querySelector('#game-canvas');
+        if (!canvas || !canvas.parentNode) {
+            if (!floatingRetryTimer) {
+                floatingRetryTimer = setInterval(() => {
+                    if (!settings.gameTilt) {
+                        clearInterval(floatingRetryTimer);
+                        floatingRetryTimer = null;
+                    } else if (document.querySelector('#game-canvas')) {
+                        clearInterval(floatingRetryTimer);
+                        floatingRetryTimer = null;
+                        activateFloatingMode();
+                    }
+                }, 250);
+            }
+            return;
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const originalWidth = rect.width || window.innerWidth;
+        const originalHeight = rect.height || window.innerHeight;
+        floatingAspectRatio = originalWidth / Math.max(1, originalHeight);
+
+        floatingCanvas = canvas;
+        floatingOriginalParent = canvas.parentNode;
+        floatingOriginalNextSibling = canvas.nextSibling;
+        floatingOriginalStyle = canvas.getAttribute('style');
+        floatingPlaceholder = document.createComment('Nullify floating game canvas');
+        floatingOriginalParent.insertBefore(floatingPlaceholder, canvas);
+
+        floatingBackground = document.createElement('div');
+        floatingBackground.id = 'nsx-floating-background';
+        const nullifyLogoSrc = 'data:image/png;base64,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';
+        floatingBackground.innerHTML = `
+            <img class="nsx-floating-logo logo-a" src="${nullifyLogoSrc}" alt="" aria-hidden="true">
+            <img class="nsx-floating-logo logo-b" src="${nullifyLogoSrc}" alt="" aria-hidden="true">
+            <img class="nsx-floating-logo logo-c" src="${nullifyLogoSrc}" alt="" aria-hidden="true">
+        `;
+        document.body.appendChild(floatingBackground);
+
+        floatingFrame = document.createElement('div');
+        floatingFrame.id = 'nsx-floating-frame';
+        floatingFrame.classList.add('nsx-tilting');
+        document.body.appendChild(floatingFrame);
+
+        floatingFrame.appendChild(canvas);
+        canvas.style.setProperty('display', 'block', 'important');
+        canvas.style.setProperty('width', '100%', 'important');
+        canvas.style.setProperty('height', '100%', 'important');
+        canvas.style.setProperty('max-width', 'none', 'important');
+        canvas.style.setProperty('max-height', 'none', 'important');
+        canvas.style.setProperty('position', 'static', 'important');
+        canvas.style.setProperty('left', 'auto', 'important');
+        canvas.style.setProperty('top', 'auto', 'important');
+        canvas.style.setProperty('right', 'auto', 'important');
+        canvas.style.setProperty('bottom', 'auto', 'important');
+        canvas.style.setProperty('margin', '0', 'important');
+        canvas.style.setProperty('transform', 'none', 'important');
+
+        updateFloatingBackground();
+        updateFloatingGlow();
+        updateFloatingFrameSize();
+
+        requestAnimationFrame(() => {
+            if (floatingBackground) floatingBackground.classList.add('active');
+        });
+    }
+
+    function updateFloatingMode() {
+        if (settings.gameTilt) activateFloatingMode();
+        else deactivateFloatingMode();
+
+        updateFloatingBackground();
+        updateFloatingGlow();
+        updateFloatingFrameSize();
+    }
+
+    document.addEventListener('pointermove', handleFloatingTilt, { passive: true });
+    window.addEventListener('blur', resetFloatingTilt);
+    window.addEventListener('resize', updateFloatingFrameSize);
 
     // =========================
     // OPACITY
@@ -1483,6 +1799,16 @@
                 )
             `;
         }
+    }
+
+    function updateGameScaleSlider() {
+        const slider = menu.querySelector('.nsx-opacity-slider[data-setting="windowScale"]');
+        if (!slider) return;
+
+        const value = Math.min(100, Math.max(50, Number(settings.windowScale) || 85));
+        slider.value = String(value);
+        const progress = ((value - 50) / 50) * 100;
+        slider.style.background = `linear-gradient(to right,#B8C2CC ${progress}%,#555B62 ${progress}%)`;
     }
 
     // =========================
@@ -1924,9 +2250,6 @@
                         <div class="nsx-autochat-top">
                             <div class="nsx-feature-name">Autochat</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="autoChat"
                                     aria-label="Autochat"
@@ -1962,9 +2285,6 @@
                         <div class="nsx-autochat-top">
                             <div class="nsx-feature-name">Dynamic Chat</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="dynamicChat"
                                     aria-label="Dynamic Chat"
@@ -2012,9 +2332,6 @@
                         <div class="nsx-macro-top">
                             <div class="nsx-feature-name">Macro Placement</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="macroPlacement"
                                     aria-label="Macro Placement"
@@ -2065,9 +2382,6 @@
                         <div class="nsx-macro-top">
                             <div class="nsx-feature-name">Macro Hat</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="macroHat"
                                     aria-label="Macro Hat"
@@ -2107,9 +2421,6 @@
                         <div class="nsx-macro-top">
                             <div class="nsx-feature-name">Biome Hats</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="biomeHats"
                                     aria-label="Biome Hats"
@@ -2148,9 +2459,6 @@
                         <div class="nsx-autochat-top">
                             <div class="nsx-feature-name">Custom Title</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="showTitle"
                                     aria-label="Show Title"
@@ -2210,9 +2518,6 @@
                         <div class="nsx-tracers-top">
                             <div class="nsx-feature-name">Tracers</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="tracers"
                                     aria-label="Tracers"
@@ -2254,9 +2559,6 @@
                         <div class="nsx-tracers-top">
                             <div class="nsx-feature-name">Weapons Range</div>
                             <div class="nsx-controls">
-                                <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                                    ${active ? 'Active' : 'Inactive'}
-                                </span>
                                 <button class="nsx-toggle ${active ? 'active' : ''}"
                                     data-feature="weaponsRange"
                                     aria-label="Weapons Range"
@@ -2276,6 +2578,50 @@
                                     value="${settings.weaponsRangeColor}"
                                     aria-label="Weapons Range color">
                             </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (feature.custom && feature.id === 'gameTilt') {
+                const active = settings.gameTilt;
+                const scale = Math.min(100, Math.max(50, Number(settings.windowScale) || 85));
+
+                return `
+                    <div class="nsx-card nsx-game-tilt-card">
+                        <div class="nsx-game-tilt-top">
+                            <div class="nsx-feature-name">Game Tilt</div>
+                            <div class="nsx-controls">
+                                <button class="nsx-toggle ${active ? 'active' : ''}"
+                                    data-feature="gameTilt"
+                                    aria-label="Game Tilt"
+                                    aria-pressed="${active}" type="button">
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="nsx-game-tilt-divider"></div>
+
+                        <div class="nsx-game-tilt-setting">
+                            <span class="nsx-color-label">Window Scale</span>
+                            <div class="nsx-opacity-controls">
+                                <span class="nsx-opacity-number">50%</span>
+                                <input class="nsx-opacity-slider"
+                                    data-setting="windowScale"
+                                    type="range" min="50" max="100" step="1"
+                                    value="${scale}"
+                                    aria-label="Window Scale">
+                                <span class="nsx-opacity-number">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="nsx-game-tilt-setting">
+                            <span class="nsx-color-label">Glow Color</span>
+                            <input class="nsx-color-picker"
+                                type="color"
+                                data-color="gameGlowColor"
+                                value="${settings.gameGlowColor}"
+                                aria-label="Glow Color">
                         </div>
                     </div>
                 `;
@@ -2309,9 +2655,6 @@
                 <div class="nsx-card">
                     <div class="nsx-feature-name">${feature.name}</div>
                     <div class="nsx-controls">
-                        <span class="nsx-status ${active ? 'active' : 'inactive'}">
-                            ${active ? 'Active' : 'Inactive'}
-                        </span>
                         <button class="nsx-toggle ${active ? 'active' : ''}"
                             data-feature="${feature.id}"
                             aria-label="${feature.name}"
@@ -2324,6 +2667,7 @@
 
         updateMenuOpacity();
         updateGameSaturation();
+        updateGameScaleSlider();
     }
 
     // =========================
@@ -2423,6 +2767,10 @@
                 clearInterval(autoChatInterval);
                 autoChatInterval = null;
             }
+        }
+
+        if (feature === 'gameTilt') {
+            updateFloatingMode();
         }
 
         if (feature === 'afkMode') {
@@ -2556,9 +2904,11 @@
             colorSetting === 'enemiesColor' ||
             colorSetting === 'nickColor' ||
             colorSetting === 'weaponsRangeColor' ||
-            colorSetting === 'titleColor'
+            colorSetting === 'titleColor' ||
+            colorSetting === 'gameGlowColor'
         ) {
             settings[colorSetting] = picker.value;
+            if (colorSetting === 'gameGlowColor') updateFloatingGlow();
         }
     });
 
@@ -2578,6 +2928,10 @@
         } else if (setting === 'gameSaturation') {
             settings.gameSaturation = Number(slider.value);
             updateGameSaturation();
+        } else if (setting === 'windowScale') {
+            settings.windowScale = Number(slider.value);
+            updateGameScaleSlider();
+            updateFloatingFrameSize();
         }
     });
 
@@ -3304,5 +3658,5 @@
     updateFeatures();
     updateHealthDisplay();
 
-    console.info('[Nullify] v1.1 loaded.');
+    console.info('[Nullify] v1.5 loaded.');
 })();
